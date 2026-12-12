@@ -2,6 +2,7 @@
 	"name": "govtech-frontend-users",
 	"type": "module",
 	"version": "0.0.1",
+	"packageManager": "pnpm@11.8.0",
 	"engines": {
 		"node": ">=22.23.4"
 	},
@@ -11,7 +12,7 @@
 		"preview": "astro build && astro preview",
 		"astro": "astro",
 		"deploy": "cf deploy",
-		"cf-typegen": "cf workers types"
+		"generate-types": "cf workers types"
 	},
 	"dependencies": {
 		"@astrojs/cloudflare": "^15.0.0",
@@ -38,6 +39,8 @@
 		"zustand": "^5.1.0"
 	},
 	"devDependencies": {
+		"@astrojs/check": "^0.9.12",
+		"typescript": "^6.0.3",
 		"wrangler": "^4.173.1"
 	}
 }

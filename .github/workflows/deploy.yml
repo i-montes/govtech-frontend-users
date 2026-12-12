@@ -17,16 +17,17 @@ jobs:
       url: https://govtech-frontend-users.i-montes.workers.dev
     env:
       CF_SEND_TELEMETRY: "false"
+      # URL pública del backend; se incrusta en el build. Definir en Settings → Variables.
+      PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v4
-        with:
-          version: 11
       - uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - run: pnpm astro check
       - run: pnpm exec cf build
       - run: pnpm exec cf deploy --prebuilt --dry-run
       - if: github.event_name == 'push'
