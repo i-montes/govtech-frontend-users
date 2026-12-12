@@ -12,6 +12,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: ${{ github.event_name == 'push' && 'production' || '' }}
+      url: https://govtech-frontend-users.i-montes.workers.dev
     env:
       CF_SEND_TELEMETRY: "false"
     steps:
