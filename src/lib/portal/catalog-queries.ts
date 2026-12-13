@@ -19,3 +19,5 @@ export function usePlaceCatalogs(city: string) {
 }
 
 export function useMapCatalogs(){return {cities:usePortalQuery(catalogKeys.cities,citiesSchema),periods:usePortalQuery(catalogKeys.periods,periodsSchema)};}
+
+export const rawCatalogSchemas={cities:citiesSchema.in,communes:communesSchema.in,programs:programsSchema.in,periods:periodsSchema.in};

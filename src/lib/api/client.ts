@@ -1,3 +1,4 @@
+import { sanitizePublicData } from '@/lib/public-data';
 import type { z } from 'zod';
 import { env } from '@/lib/env';
 
@@ -38,7 +39,9 @@ export async function apiFetch<T = unknown>(path: string, options: ApiRequestOpt
 
 	let response: Response;
 	try {
-		response = await fetch(new URL(path, env.PUBLIC_API_URL), {
+		const target=new URL(path,env.PUBLIC_API_URL);
+ const requestUrl=typeof window!=='undefined'&&target.origin===new URL(env.PUBLIC_API_URL).origin&&target.pathname.startsWith('/public/')?new URL('/api/portal/'+target.pathname.slice(8)+target.search,window.location.origin):target;
+ response = await fetch(requestUrl, {
 			...init,
 			credentials: new URL(path, env.PUBLIC_API_URL).pathname.startsWith('/public/') ? 'omit' : (init.credentials ?? 'include'),
 			headers: {
@@ -52,7 +55,8 @@ export async function apiFetch<T = unknown>(path: string, options: ApiRequestOpt
 		throw new ApiError('No se pudo conectar con el servidor', 0, cause);
 	}
 
-	const data: unknown = response.status === 204 ? undefined : await response.json().catch(() => undefined);
+	const raw: unknown = response.status === 204 ? undefined : await response.json().catch(() => undefined);
+ const data=targetPathIsPublic(path)?sanitizePublicData(raw):raw;
 
 	if (!response.ok) {
 		const message =
@@ -69,3 +73,5 @@ export async function apiFetch<T = unknown>(path: string, options: ApiRequestOpt
     }
     return data as T;
 }
+
+function targetPathIsPublic(path:string){return new URL(path,env.PUBLIC_API_URL).pathname.startsWith('/public/');}

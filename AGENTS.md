@@ -178,3 +178,21 @@ Antes de dar una tarea por terminada: `pnpm astro check` y `pnpm build` sin erro
 - Zustand: https://zustand.docs.pmnd.rs
 - Zod: https://zod.dev
 - `cf` en CI: https://developers.cloudflare.com/cf/ci/
+
+## 13. Decisiones del observatorio y seguridad (conservar)
+
+- Ciudadanía conserva /transparencia; el observatorio de ocho vistas vive en /observatorio. Sistema operativo permanece vacío y no indexable.
+- Poppins y tema azul observatory-theme se aíslan de la identidad cálida de Ciudadanía. Se reutilizan tokens, shadcn y componentes compartidos; no agregar motores gráficos.
+- Gráficos: ejes y escala comunes, barras gruesas sin pistas de progreso, ranking inicial de seis registros y acceso explícito a todos. Los conceptos financieros superpuestos nunca se apilan ni suman.
+- Usar programName/programLabel de src/lib/program-names.ts. Priorizar nombre corto del contrato cuando exista; aliases únicamente por ID verificado. ProgramName conserva acceso por teclado al nombre oficial publicable. No abreviar arbitrariamente ni publicar textos identificables.
+- Categorías de presentación solo mediante IDs revisados o campo documentado del backend; no inferirlas por coincidencias ambiguas.
+- Donas solo para partes compatibles de un total, con cantidades y porcentajes calculados. No reconstruir grupos suprimidos a partir del total.
+- No representar null/protegido como cero. Conservarlos en el detalle; aclaración centralizada. Distinguir no aplicable cuando el contrato lo indique.
+- ResponsiveDataTable: 10 registros desde 1024 px, 3 debajo; paginación local o controlada por servidor, reinicio al cambiar filtros. Fichas móviles, montos completos y nombres oficiales desplegables.
+- Roadmaps de más de tres etapas plegados bajo 1024 px; conservar orden y estados. Menú superior tipo cortina; sin navegación inferior redundante.
+- API pública del navegador pasa por /api/portal y apiFetch; allowlist de rutas y parámetros, sin cookies, sin caché HTTP compartida. No crear un proxy de destinos arbitrarios.
+- La filtración del frontend no reemplaza anonimización/autorización en backend. No registrar, persistir ni exportar identidad o documentos. WhatsApp mantiene sus tres campos solo en memoria mientras no exista integración autorizada.
+- Los informes detallados de seguridad van en output/security (ignorado), nunca en public ni en documentación pública con datos sensibles.
+- Mantener CSP y cabeceras defensivas; no agregar orígenes amplios para silenciar errores. Leaflet y Radix requieren estilos dinámicos; los scripts de producción se autorizan mediante hashes de Astro.
+- Pruebas locales: /veridia-visual-checks, exclusivamente DEV y 404 en producción; casos 0, 1, 3, 4, 10, 11, cero, null, protección y cantidades grandes.
+- Antes de entregar: pnpm astro check, pnpm build y navegador. Inspeccionar 320/390/768/1440 y anchos intermedios; no afirmar Lighthouse, accesibilidad integral o pentest sin medirlos.

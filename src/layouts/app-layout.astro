@@ -2,15 +2,15 @@
 import BaseLayout from '@/layouts/base-layout.astro';
 import SiteHeader from '@/components/shared/site-header.astro';
 import SiteFooter from '@/components/shared/site-footer.astro';
-import { env } from '@/lib/env';
-import { pageWidth } from '@/lib/portal/styles';
 interface Props { title: string; }
 const { title } = Astro.props;
 ---
 <BaseLayout title={title}>
  <a href="#contenido" class="sr-only fixed top-2 left-2 z-60 rounded-md bg-background p-4 font-semibold focus:not-sr-only">Saltar al contenido</a>
  <SiteHeader />
- {env.PUBLIC_DEMO_MODE && <p class:list={[pageWidth, 'py-2 text-xs text-muted-foreground']} role="note">Datos de demostración</p>}
  <main id="contenido" tabindex="-1" class="flex-1 outline-none"><slot /></main>
  <SiteFooter />
+ <script>
+  import '@/features/home/navigation/public-prefetch';
+ </script>
 </BaseLayout>

@@ -1,0 +1,12 @@
+---
+import { Database, ScanSearch, ShieldCheck } from 'lucide-react';
+const steps = [
+ { title: 'Consultamos', icon: Database, text: 'El portal consulta los registros de programas y apoyos disponibles en el servicio de Veridia. La cobertura depende de la información publicada.' },
+ { title: 'Verificamos', icon: ScanSearch, text: 'Los resultados reportados permiten revisar coincidencias, inconsistencias y posibles entregas incompatibles. Una alerta requiere revisión; no confirma una irregularidad.' },
+ { title: 'Protegemos', icon: ShieldCheck, text: 'En las vistas públicas mostramos cifras agregadas y señalamos los datos reservados. Las estadísticas públicas no muestran los campos de identificación de tu consulta.' },
+];
+---
+<section aria-labelledby="data-protection-title" class="space-y-5 border-t py-6">
+ <h2 id="data-protection-title" class="max-w-2xl font-semibold text-section">Cómo protegemos y verificamos tus datos</h2>
+ <div class="grid gap-6 md:grid-cols-3">{steps.map(({title, icon: Icon, text}) => <article class="min-w-0 space-y-2"><h3 class="flex items-center gap-2 font-semibold text-subtitle"><Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />{title}</h3><p class="text-secondary-copy leading-relaxed text-muted-foreground">{text}</p></article>)}</div>
+</section>

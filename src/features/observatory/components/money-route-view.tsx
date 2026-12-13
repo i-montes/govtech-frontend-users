@@ -1,3 +1,5 @@
+import { programName } from '@/lib/program-names';
+
 import { useState } from 'react';
 import { PortalSelect } from '@/components/shared/portal-select';
 import { QueryStatus } from '@/components/shared/query-status';
@@ -8,7 +10,7 @@ import { PageIntroduction,MetricSummary,BarChart,ExpandableRoadmap } from './vis
 import { ResponsiveDataTable } from './responsive-data-table';
 export function MoneyRouteView(){
  const [selection,setSelection]=useState({city:'',program:''});const {city,ready}=useTerritory();const program=selection.city===city?selection.program:'';const query=useMoneyRoute(program);const programs=usePrograms();
- return <div className="space-y-7"><PageIntroduction title="Ruta del dinero" description="Del anuncio a la recepción: cada etapa necesita su propia evidencia."><p>Los montos corresponden a etapas distintas del mismo proceso. No deben sumarse entre sí ni interpretarse automáticamente como pérdidas cuando difieren.</p></PageIntroduction><QueryStatus {...programs} onRetry={()=>void programs.mutate()}>{data=><PortalSelect id="financial-program" label="Programa del recorrido financiero" placeholder="Todos los programas del territorio" value={program} onChange={value=>setSelection({city,program:value})} options={data.programas.map(p=>({id:p.programa_id,nombre:p.nombre}))}/>}</QueryStatus><QueryStatus {...query} isLoading={query.isLoading||!ready} onRetry={()=>void query.mutate()}>{data=>{
+ return <div className="space-y-7"><PageIntroduction title="Ruta del dinero" description="Del anuncio a la recepción: cada etapa necesita su propia evidencia."><p>Los montos corresponden a etapas distintas del mismo proceso. No deben sumarse entre sí ni interpretarse automáticamente como pérdidas cuando difieren.</p></PageIntroduction><QueryStatus {...programs} onRetry={()=>void programs.mutate()}>{data=><PortalSelect id="financial-program" label="Programa del recorrido financiero" placeholder="Todos los programas del territorio" value={program} onChange={value=>setSelection({city,program:value})} options={data.programas.map(p=>({id:p.programa_id,nombre:programName(p)}))}/>}</QueryStatus><QueryStatus {...query} isLoading={query.isLoading||!ready} onRetry={()=>void query.mutate()}>{data=>{
  const stages=[...data.etapas].sort((a,b)=>a.orden-b.orden);
  return <><ExpandableRoadmap title="Recorrido financiero" description="Seis etapas para comprender la trazabilidad de los recursos." steps={stages.map(s=>({id:s.etapa,title:s.titulo,description:s.descripcion,status:s.monto===null?'pending':'complete',detail:formatMoney(metricValue(s.monto))}))}/>
  <MetricSummary items={[{label:'Monto planeado',value:formatMoney(metricValue(stages.find(s=>s.etapa==='planeado')?.monto))},{label:'Pagado en SECOP',value:formatMoney(metricValue(data.indicadores.pagado_secop))},{label:'Brecha sin soporte',value:formatMoney(metricValue(data.indicadores.brecha_sin_soporte)),note:'Indicador publicado. No constituye una pérdida comprobada.'}]}/>

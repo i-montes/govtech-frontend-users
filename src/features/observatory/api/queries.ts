@@ -7,7 +7,7 @@ import * as schemas from '../schemas';
 export const observatoryKeys = {
  territories:'/public/transparencia/territorios',
  program:(id:string)=>'/public/transparencia/programas/'+encodeURIComponent(id),
- alerts:(city:string,page:number,size:number)=>publicPath('/public/alertas/buscar',{ciudad:city,pagina:page,por_pagina:size}),
+ alerts:(city:string,page:number,size:number,filters:Record<string,string>={})=>publicPath('/public/alertas/buscar',{ciudad:city,pagina:page,por_pagina:size,...filters}),
  section:(endpoint:string,city:string,demoCompatible=false,filters:Record<string,string>={})=>'/public/transparencia/'+endpoint+'?'+queryString({ciudad:city,...filters,...(demoCompatible&&isDemo?{demo:1}:{})}),
 };
 export function useTerritory(){

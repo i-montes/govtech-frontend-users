@@ -1,9 +1,10 @@
 ---
 import '@/styles/global.css';
+import { isDemo } from '@/lib/portal/query';
 import faviconSvg from '@/assets/veridia/veridia-icon.svg?url';
 import faviconPng from '@/assets/veridia/veridia-icon.png?url';
-interface Props { title:string; theme?:'transparency'; }
-const { title, theme } = Astro.props;
+interface Props { title:string; theme?:'transparency'; description?:string; indexable?:boolean; }
+const { title, theme, description, indexable=true } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -13,7 +14,13 @@ const { title, theme } = Astro.props;
  <link rel="alternate icon" type="image/png" href={faviconPng} />
  <link rel="apple-touch-icon" href={faviconPng} />
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
- <meta name="description" content="Portal ciudadano de VERIDIA. Consulta la distribución de las ayudas, alertas públicas e indicadores de impacto con información anonimizada." />
+  <meta name="description" content={description??(theme==='transparency'?'Observatorio de recursos públicos de Veridia. Consulta programas, recursos, contratos y verificaciones por territorio.':'Portal ciudadano de VERIDIA. Consulta ayudas, alertas e indicadores agregados.')} />
+ {(isDemo||!indexable)&&<meta name="robots" content="noindex, nofollow"/>}
+ <meta property="og:title" content={title+' · Veridia'}/>
+ <meta property="og:description" content={description??'Información pública agregada y evidencia verificable por territorio.'}/>
+ <meta property="og:type" content="website"/>
+ <meta property="og:locale" content="es_CO"/>
+ <link rel="canonical" href={new URL(Astro.url.pathname,Astro.site??Astro.url.origin)}/>
  <title>{title} · Verídia</title>
  </head>
  <body class:list={["flex min-h-dvh flex-col bg-background text-foreground antialiased",theme === "transparency" && "observatory-theme"]}><slot /></body>

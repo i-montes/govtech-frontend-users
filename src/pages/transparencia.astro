@@ -1,7 +1,5 @@
 ---
-import AppLayout from '@/layouts/app-layout.astro';
-import { TransparencyExplorer } from '@/features/transparency/components/transparency-explorer';
-import { pageWidth } from '@/lib/portal/styles';
+import TransparencyLayout from '@/layouts/transparency-layout.astro';
+import { OverviewView } from '@/features/observatory/components/overview-view';
 ---
-<AppLayout title="Ayudas"><div class:list={[pageWidth, 'py-7 xl:py-10']}><TransparencyExplorer client:load /></div></AppLayout>
-
+<TransparencyLayout title="Panorama" section="panorama"><OverviewView client:load/></TransparencyLayout>

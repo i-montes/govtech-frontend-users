@@ -21,7 +21,7 @@ export function TerritorySelector(){
  const {city,setCity}=useTerritory();const query=useTerritories();
  return <QueryStatus {...query} onRetry={()=>void query.mutate()} loading={<p className="text-label text-muted-foreground">Cargando territorios…</p>}>{data=><PortalSelect allowEmpty={false} id="observatory-city" label="Territorio" value={city} onChange={setCity} options={data.departamentos.flatMap(d=>d.municipios.map(m=>({id:m.municipio,nombre:m.municipio+' · '+d.departamento}))).filter((item,index,all)=>all.findIndex(other=>other.id===item.id)===index)} />}</QueryStatus>;
 }
-export function DataSourceNotice(){return <p className="text-note text-muted-foreground">{isDemo?'Incluye datos de demostración.':'Información pública agregada. Los datos protegidos no se muestran como cero.'}</p>;}
+export function DataSourceNotice(){return <p className="text-note text-muted-foreground">{isDemo?'Datos de demostración. El detalle omite registros identificables; los totales pertenecen al inventario.':'Datos agregados. El detalle omite registros identificables; los totales pertenecen al inventario.'}</p>;}
 export function CutDate(){const query=useOverview();return <p className="rounded-md bg-muted px-3 py-3 text-note">Corte · {query.data?formatDate(query.data.fecha_corte):'Consultando…'}</p>;}
 
 export function ObservatoryLogo(){const {city}=useTerritory();return <a href={observatoryHref('',city||'Cali')} aria-label="Veridia Transparencia, panorama" className="shrink-0"><img src={logo} width="285" height="75" alt="Veridia Transparencia" className="h-auto w-[152px] min-[375px]:w-[180px] md:w-[220px] xl:w-[285px]"/></a>;}

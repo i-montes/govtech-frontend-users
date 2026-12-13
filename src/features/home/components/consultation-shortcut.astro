@@ -1,0 +1,40 @@
+---
+import PortalLink from '@/components/shared/portal-link.astro';
+import { Search } from 'lucide-react';
+---
+<div id="citizen-consultation-shortcut" hidden class="fixed right-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 max-w-[calc(100vw-1.5rem)] xl:right-6">
+ <PortalLink href="#consulta-ciudadana" class="min-h-12 gap-2 px-4 text-secondary-copy shadow-sm touch-manipulation"><Search aria-hidden="true" className="size-5 shrink-0" />Consultar mis ayudas</PortalLink>
+</div>
+<script>
+ const shortcut = document.getElementById('citizen-consultation-shortcut');
+ const consultation = document.getElementById('consulta-ciudadana');
+ const footer = document.querySelector('footer');
+ if (shortcut && consultation) {
+  let consultationVisible = false;
+  let footerVisible = false;
+  const update = () => {
+   const focused = document.activeElement instanceof Element && document.activeElement.matches('input,select,textarea,[role="combobox"]');
+   const keyboardOpen = !!window.visualViewport && window.visualViewport.height < window.innerHeight * 0.75;
+   const menuOpen = !!document.querySelector('[role="dialog"][data-state="open"]');
+   shortcut.hidden = consultationVisible || footerVisible || focused || keyboardOpen || menuOpen;
+  };
+  const observer = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+    if (entry.target === consultation) consultationVisible = entry.isIntersecting;
+    if (entry.target === footer) footerVisible = entry.isIntersecting;
+   }
+   update();
+  }, { rootMargin: '0px 0px 80px 0px' });
+  observer.observe(consultation);
+  if (footer) observer.observe(footer);
+  document.addEventListener('focusin', update);
+  document.addEventListener('focusout', () => requestAnimationFrame(update));
+  window.visualViewport?.addEventListener('resize', update);
+  new MutationObserver(update).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-state'], childList: true });
+  shortcut.querySelector('a')?.addEventListener('click', event => {
+   event.preventDefault();
+   consultation.scrollIntoView({ block: 'start' });
+   consultation.querySelector<HTMLElement>('input,button,[role="combobox"]')?.focus({ preventScroll: true });
+  });
+ }
+</script>

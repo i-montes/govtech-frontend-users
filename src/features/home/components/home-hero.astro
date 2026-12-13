@@ -1,34 +1,30 @@
 ---
 import { getImage } from 'astro:assets';
 import desktopHero from '@/assets/veridia/hero-desktop.png';
-import mobileHero from '@/assets/veridia/hero-mobile.png';
 import PortalLink from '@/components/shared/portal-link.astro';
 import { MessageCircle } from 'lucide-react';
 import { pageWidth } from '@/lib/portal/styles';
-const mobileImages = await Promise.all([320,390,780].map(width => getImage({ src: mobileHero, width, format: 'webp' })));
 const desktopImages = await Promise.all([702,1246,1800].map(width => getImage({ src: desktopHero, width, format: 'webp' })));
 // En desarrollo, /_image conserva la URL al reemplazar un archivo y responde con caché de un año.
 const developmentImageVersion = import.meta.env.DEV ? Date.now().toString() : null;
 function currentImageUrl(src: string) {
  return developmentImageVersion ? src + (src.includes('?') ? '&' : '?') + 'v=' + developmentImageVersion : src;
 }
-const mobileSrcset = mobileImages.map(image => currentImageUrl(image.src) + ' ' + image.attributes.width + 'w').join(', ');
 const desktopSrcset = desktopImages.map(image => currentImageUrl(image.src) + ' ' + image.attributes.width + 'w').join(', ');
 ---
-<section aria-labelledby="hero-title" class="bg-hero xl:bg-hero-wash pt-12 md:pt-14 xl:pt-20">
+<section aria-labelledby="hero-title" class="bg-hero xl:bg-hero-wash pt-8 pb-8 md:pt-14 md:pb-0 xl:pt-20">
  <div class:list={[pageWidth, 'flex flex-col items-center gap-4 px-3 text-center']}>
  <p class="text-note font-semibold text-roast md:text-[13px] xl:text-secondary-copy">TRANSPARENCIA PARA TODOS</p>
  <h1 id="hero-title" class="max-w-[980px] font-bold text-display"><span class="xl:block">Las ayudas,</span> a la vista de todos.</h1>
  <p class="max-w-[780px] text-subtitle leading-relaxed text-roast"><span class="xl:hidden">Conoce cómo se distribuyen las ayudas y qué información se ha verificado.</span><span class="hidden xl:inline">Conoce cómo se distribuyen los recursos, qué información ha sido verificada y cómo podemos construir una distribución más justa.</span></p>
  <div class="mt-1 grid w-full gap-2.5 md:flex md:justify-center xl:mt-2">
  <PortalLink href="#consulta-ciudadana" class="gap-2 min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body"><MessageCircle aria-hidden="true" className="size-5" />Consultar mis ayudas</PortalLink>
- <PortalLink href="/transparencia" class="bg-foreground text-warm-white hover:bg-roast min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body">Ver distribución de ayudas</PortalLink>
+ <PortalLink href="/ayudas" class="bg-foreground text-warm-white hover:bg-roast min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body">Ver distribución de ayudas</PortalLink>
  <PortalLink href="/alertas" variant="outline" class="border-roast bg-background text-foreground min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body">Ver alertas públicas</PortalLink>
  </div>
  </div>
- <picture class="mt-6 block w-full md:mx-auto md:w-[calc(100%-66px)] md:max-w-[1246px] xl:mt-12 xl:w-[calc(100%-128px)]">
+ <picture class="mt-6 hidden w-full md:block md:mx-auto md:w-[calc(100%-66px)] md:max-w-[1246px] xl:mt-12 xl:w-[calc(100%-128px)]">
  <source media="(min-width: 768px)" srcset={desktopSrcset} sizes="(min-width: 1280px) 1246px, calc(100vw - 66px)" width={desktopImages[1].attributes.width} height={desktopImages[1].attributes.height} />
- <source media="(max-width: 767px)" srcset={mobileSrcset} sizes="100vw" width={mobileImages[1].attributes.width} height={mobileImages[1].attributes.height} />
- <img src={currentImageUrl(mobileImages[1].src)} width={mobileImages[1].attributes.width} height={mobileImages[1].attributes.height} alt="Apoyo verificado: comercio beneficiario, entrega del apoyo, verificación de duplicados, registro, trazabilidad, control y transparencia." fetchpriority="high" decoding="async" class="h-auto w-full" />
+ <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" width={desktopImages[1].attributes.width} height={desktopImages[1].attributes.height} alt="Apoyo verificado: comercio beneficiario, entrega del apoyo, verificación de duplicados, registro, trazabilidad, control y transparencia." fetchpriority="high" decoding="async" class="h-auto w-full" />
  </picture>
 </section>

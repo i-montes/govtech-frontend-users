@@ -1,0 +1,7 @@
+---
+import BaseLayout from '@/layouts/base-layout.astro';
+import { VisualizationChecks } from '@/features/observatory/components/visualization-checks';
+export const prerender=false;
+if(!import.meta.env.DEV)return new Response(null,{status:404});
+---
+<BaseLayout title="Validación local" theme="transparency" indexable={false}><main class="mx-auto w-full max-w-5xl p-5"><VisualizationChecks client:load/></main></BaseLayout>

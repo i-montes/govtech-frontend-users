@@ -3,6 +3,8 @@ import AppLayout from '@/layouts/app-layout.astro';
 import HomeHero from '@/features/home/components/home-hero.astro';
 import { HomeStatistics } from '@/features/home/components/home-statistics';
 import { HomeTerritory } from '@/features/home/components/home-territory';
+import ConsultationShortcut from '@/features/home/components/consultation-shortcut.astro';
+import DataProtection from '@/features/home/components/data-protection.astro';
 import HomeFaq from '@/features/home/components/home-faq.astro';
 import { SupportForm } from '@/features/my-support/components/support-form';
 import { ShieldCheck } from 'lucide-react';
@@ -11,12 +13,14 @@ import { pageWidth } from '@/lib/portal/styles';
 <AppLayout title="Inicio">
  <HomeHero />
  <div class:list={[pageWidth, 'flex flex-col gap-8 pt-8 md:gap-10 xl:gap-12 xl:pt-12']}>
- <HomeStatistics client:visible />
  <section id="consulta-ciudadana" aria-labelledby="consultation-title" class="grid scroll-mt-32 gap-6 bg-soft-green px-3 py-6 md:p-6 xl:grid-cols-[0.9fr_1.1fr] xl:gap-16 xl:p-10">
- <div class="space-y-4 xl:space-y-5"><p class="text-secondary-copy font-semibold text-mineral">CONSULTA CIUDADANA</p><h2 id="consultation-title" class="font-semibold text-section">Consulta tus ayudas de forma más sencilla.</h2><p class="leading-relaxed text-muted-foreground md:text-lg">Prepara tus datos para una futura consulta en el canal oficial. El servicio todavía no está habilitado.</p><div class="flex items-start gap-3 text-secondary-copy leading-relaxed text-petrol"><ShieldCheck className="mt-1 size-5 shrink-0" aria-hidden="true" /><p>Tus datos de identificación no forman parte de las estadísticas públicas. Consulta únicamente canales oficiales.</p></div></div>
+ <div class="space-y-4 xl:space-y-5"><p class="text-secondary-copy font-semibold text-mineral">CONSULTA CIUDADANA</p><h2 id="consultation-title" class="font-semibold text-section">Consulta tus ayudas de forma más sencilla.</h2><p class="leading-relaxed text-muted-foreground md:text-lg">Consulta si tienes ayudas registradas utilizando tus datos de identificación.</p><div class="flex items-start gap-3 text-secondary-copy leading-relaxed text-petrol"><ShieldCheck className="mt-1 size-5 shrink-0" aria-hidden="true" /><p>Las estadísticas públicas no muestran tus datos de identificación. Consulta únicamente canales oficiales.</p></div></div>
  <SupportForm client:load />
  </section>
+ <HomeStatistics client:visible />
  <HomeTerritory client:visible />
+ <DataProtection />
  <HomeFaq />
  </div>
+ <ConsultationShortcut />
 </AppLayout>
