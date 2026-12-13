@@ -13,7 +13,6 @@ const isHome = path === '/';
  <nav aria-label="Navegación principal" class="hidden gap-2 xl:flex">{navigation.map(link => <a href={link.href} aria-current={link.active(path) ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-md px-6 font-semibold text-petrol hover:bg-sand', { 'bg-sand': link.active(path) }]}>{link.label}</a>)}</nav>
  <div class="xl:hidden"><MobileMenu path={path} client:load /></div>
  </div>
- {!isHome && <p class="hidden text-base font-bold text-muted-foreground xl:block">Portal público · Transparencia de ayudas</p>}
  </div>
 </header>
 

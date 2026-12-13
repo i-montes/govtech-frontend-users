@@ -40,7 +40,7 @@ export async function apiFetch<T = unknown>(path: string, options: ApiRequestOpt
 	try {
 		response = await fetch(new URL(path, env.PUBLIC_API_URL), {
 			...init,
-			credentials: 'include',
+			credentials: new URL(path, env.PUBLIC_API_URL).pathname.startsWith('/public/') ? 'omit' : (init.credentials ?? 'include'),
 			headers: {
 				Accept: 'application/json',
 				...(body !== undefined && { 'Content-Type': 'application/json' }),

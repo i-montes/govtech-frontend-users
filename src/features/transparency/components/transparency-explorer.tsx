@@ -7,14 +7,14 @@ import { PageHeading } from '@/components/shared/page-heading';
 import { useConsultation } from '../api/queries';
 import { ConsultationSummary } from './consultation-summary';
 import { OverviewPanel } from './overview-panel';
-import { initialFilters } from '@/lib/portal/fixtures';
+import { initialFilters } from '@/lib/portal/filters';
 import { tabClass } from '@/lib/portal/styles';
 import { usePlaceCatalogs } from '@/features/catalogs';
 export function TransparencyExplorer() {
  const [draft, setDraft] = useState(initialFilters);
  const [applied, setApplied] = useState(initialFilters);
  const [period, setPeriod] = useState(initialFilters.periodo);
- const [city, setCity] = useState(initialFilters.periodo ? 'cali' : '');
+ const [city, setCity] = useState('');
  const query = useConsultation(applied);
  const catalogs = usePlaceCatalogs(applied.ciudad);
  const summaryRef = useRef<HTMLDivElement>(null);

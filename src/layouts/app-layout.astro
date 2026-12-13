@@ -10,6 +10,7 @@ const { title } = Astro.props;
 <BaseLayout title={title}>
  <a href="#contenido" class="sr-only fixed top-2 left-2 z-60 rounded-md bg-background p-4 font-semibold focus:not-sr-only">Saltar al contenido</a>
  <SiteHeader />
+ {env.PUBLIC_DEMO_MODE && <p class:list={[pageWidth, 'py-2 text-xs text-muted-foreground']} role="note">Datos de demostración</p>}
  <main id="contenido" tabindex="-1" class="flex-1 outline-none"><slot /></main>
  <SiteFooter />
 </BaseLayout>

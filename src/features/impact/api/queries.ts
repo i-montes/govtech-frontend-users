@@ -1,6 +1,4 @@
-import { impactSchema } from '../schemas';
-import { demoImpact } from '@/lib/portal/fixtures';
-import { usePortalQuery } from '@/lib/portal/query';
-export const impactKeys = { summary: '/v1/impacto' };
-export function useImpact() { return usePortalQuery(impactKeys.summary, impactSchema, demoImpact); }
-
+import { publicPath, usePortalQuery } from '@/lib/portal/query';
+import { publicImpactSchema } from '@/lib/portal/public-schemas';
+export const impactKeys = { summary: (city = '') => publicPath('/public/impacto', { ciudad: city }) };
+export function useImpact(city = '') { return usePortalQuery(impactKeys.summary(city), publicImpactSchema); }

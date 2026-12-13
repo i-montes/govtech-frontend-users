@@ -1,14 +1,19 @@
-import { catalogSchema, communesSchema } from '../schemas';
-import { demoCatalogs } from '@/lib/portal/fixtures';
-import { queryString, usePortalQuery } from '@/lib/portal/query';
-export const catalogKeys = { cities: '/v1/catalogos/ciudades', communes: (city: string) => '/v1/catalogos/comunas?' + queryString({ ciudad: city }), programs: '/v1/catalogos/programas', periods: '/v1/catalogos/periodos', alertTypes: '/v1/catalogos/tipos-alerta', documentTypes: '/v1/catalogos/tipos-documento' };
+import { z } from 'zod';
+import { originSchema } from '@/lib/portal/public-schemas';
+import { publicPath, usePortalQuery } from '@/lib/portal/query';
+import { formatPeriod } from '@/lib/format';
+const citiesSchema = z.object({ origen_datos: originSchema, ciudades: z.array(z.object({ municipio: z.string(), departamento: z.string().nullable(), divipola: z.string().nullable() })) }).transform(raw => raw.ciudades.map(city => ({ id: city.municipio, nombre: city.municipio })));
+const communesSchema = z.object({ origen_datos: originSchema, ciudad: z.string(), comunas: z.array(z.object({ comuna: z.string().nullable(), nombre: z.string().nullable() })) }).transform(raw => raw.comunas.flatMap(cell => cell.comuna === null ? [] : [{ id: cell.comuna, nombre: cell.nombre ?? (cell.comuna === 'fuera_de_comunas' ? 'Fuera de comunas' : 'Comuna ' + cell.comuna), ciudad_id: raw.ciudad }]));
+const programsSchema = z.object({ origen_datos: originSchema, programas: z.array(z.object({ programa_id: z.string(), nombre: z.string(), foco: z.string().nullable() })) }).transform(raw => raw.programas.map(cell => ({ id: cell.programa_id, nombre: cell.nombre })));
+const periodsSchema = z.object({ origen_datos: originSchema, meses: z.array(z.string().regex(/^\d{4}-\d{2}$/)) }).transform(raw => raw.meses.map(month => ({ id: month, nombre: formatPeriod(month) })));
+export const catalogKeys = {
+ cities: publicPath('/public/catalogos/ciudades'), communes: (city: string) => publicPath('/public/catalogos/comunas', { ciudad: city }),
+ programs: (city: string) => publicPath('/public/catalogos/programas', { ciudad: city }), periods: publicPath('/public/catalogos/periodos'),
+};
 export function usePlaceCatalogs(city: string) {
- const cities = usePortalQuery(catalogKeys.cities, catalogSchema, demoCatalogs.ciudades);
- const communes = usePortalQuery(city ? catalogKeys.communes(city) : null, communesSchema, demoCatalogs.comunas.filter(item => item.ciudad_id === city));
- const programs = usePortalQuery(catalogKeys.programs, catalogSchema, demoCatalogs.programas);
- const periods = usePortalQuery(catalogKeys.periods, catalogSchema, demoCatalogs.periodos);
+ const cities = usePortalQuery(catalogKeys.cities, citiesSchema);
+ const communes = usePortalQuery(city ? catalogKeys.communes(city) : null, communesSchema);
+ const programs = usePortalQuery(catalogKeys.programs(city), programsSchema);
+ const periods = usePortalQuery(catalogKeys.periods, periodsSchema);
  return { cities, communes, programs, periods };
 }
-export function useAlertTypes() { return usePortalQuery(catalogKeys.alertTypes, catalogSchema, demoCatalogs.tipos_alerta); }
-export function useDocumentTypes() { return usePortalQuery(catalogKeys.documentTypes, catalogSchema, demoCatalogs.tipos_documento); }
-
