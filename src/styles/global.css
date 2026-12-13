@@ -60,3 +60,19 @@
  input, select, textarea { @apply text-base; }
  ::selection { @apply bg-sand text-foreground; }
 }
+
+@theme inline {
+ --color-obs-document: var(--obs-document); --color-obs-amber: var(--obs-amber); --color-obs-turquoise: var(--obs-turquoise);
+ --color-obs-muted: var(--obs-muted); --color-obs-teal-surface: var(--obs-teal-surface);
+}
+.observatory-theme {
+ --background: #FFFFFF; --card: #FFFFFF; --warm-white: #FFFFFF;
+ --foreground: #14243D; --text-secondary: #52637A;
+ --primary: #174CBF; --petrol-deep: #1642A1; --roast: #087E81; --mineral: #6036B4;
+ --petrol: #14243D; --cream: #F3F6FC; --sand: #E8F0FF; --separator: #DFE6EF;
+ --control-border: #B0BCD0; --gold: #A4660D; --red: #B42335;
+ --obs-document: #8FB8FF; --obs-amber: #FFD36F; --obs-turquoise: #46D3C5;
+ --obs-muted: #A1AEC1; --obs-teal-surface: #EAF6F6;
+ --yellow-text: #805B13; --yellow-surface: #FFF4DC;
+ --map-green-1: #E3F0E6; --map-green-2: #B9D6C1; --map-green-3: #83B592; --map-green-4: #4B8F66; --map-green-5: #256D4B;
+}

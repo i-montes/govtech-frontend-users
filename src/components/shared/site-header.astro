@@ -4,13 +4,13 @@ import { MobileMenu } from '@/components/shared/mobile-menu';
 import { navigation } from '@/lib/portal/navigation';
 import { pageWidth } from '@/lib/portal/styles';
 const path = Astro.url.pathname;
-const isHome = path === '/';
+
 ---
 <header class="sticky top-0 z-40 border-b border-border/40 bg-warm-white pt-[env(safe-area-inset-top)]">
  <div class:list={[pageWidth, 'py-4 xl:py-5']}>
  <div class="flex min-h-11 items-center justify-between gap-4">
  <a href="/" aria-label="VERIDIA Ciudadanía, inicio" class="shrink-0"><img src={logo} alt="Veridia Ciudadanía" width="172" height="58" class="h-auto w-[108px] min-[375px]:w-[120px] md:w-[132px] xl:w-[172px]" /></a>
- <nav aria-label="Navegación principal" class="hidden gap-2 xl:flex">{navigation.map(link => <a href={link.href} aria-current={link.active(path) ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-md px-6 font-semibold text-petrol hover:bg-sand', { 'bg-sand': link.active(path) }]}>{link.label}</a>)}</nav>
+ <nav aria-label="Navegación principal" class="hidden gap-2 xl:flex">{navigation.map(link => <a href={link.href} aria-current={link.active(path) ? 'page' : undefined} class:list={['flex min-h-12 items-center rounded-md px-6 font-semibold text-petrol hover:bg-sand', { 'bg-sand': link.active(path) }]}>{link.label}</a>)}<MobileMenu path={path} portalsOnly client:load /></nav>
  <div class="xl:hidden"><MobileMenu path={path} client:load /></div>
  </div>
  </div>

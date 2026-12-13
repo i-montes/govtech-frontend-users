@@ -8,8 +8,8 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { FieldLabel } from '@/components/ui/field';
 import { cn } from '@/lib/utils';
 import type { publicPanoramaSchema, publicCitySchema } from '@/lib/portal/public-schemas';
-import { formatMapMetric, mapIndicators, numericMetric, type MapIndicator } from '../map-indicators';
-import { communeGeometrySources } from '../api/geography-queries';
+import { formatMapMetric, mapIndicators, numericMetric, type MapIndicator } from '@/lib/geography/indicators';
+import { communeGeometrySources } from '@/lib/geography/queries';
 import { TerritoryLayer, type MapRuntime, type MapPalette, type TerritoryRow } from './territory-layer';
 type Props = {
  distribution: z.infer<typeof publicPanoramaSchema>['distribucion'];
@@ -52,7 +52,7 @@ export function HybridMap({ distribution, detail, cities, city, onCity, period, 
  map.createPane('municipalities');map.createPane('communes');map.createPane('bubbles');
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  L.control.zoom({zoomInTitle:'Acercar',zoomOutTitle:'Alejar'}).addTo(map);
- const css=getComputedStyle(document.documentElement);
+ const css=getComputedStyle(container.current);
  const token=(name:string)=>css.getPropertyValue(name).trim();
  setPalette({greens:[1,2,3,4,5].map(i=>token('--map-green-'+i)),border:token('--petrol'),bubble:token('--gold'),protected:token('--yellow-surface'),missing:token('--sand'),paper:token('--warm-white')});
  const onZoom=()=>setZoom(map.getZoom());map.on('zoomend',onZoom);

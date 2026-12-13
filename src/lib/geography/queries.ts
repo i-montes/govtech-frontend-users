@@ -1,5 +1,5 @@
 import { useApiQuery } from '@/lib/api/swr';
-import { geographicCollectionSchema } from '../map-schemas';
+import { geographicCollectionSchema } from '@/lib/geography/schemas';
 export const communeGeometrySources: Record<string, string> = { '76001': 'IDESC Cali' };
 const localUrl = (path: string) => typeof window === 'undefined' ? null : new URL(path, window.location.origin).href;
 export const geographyKeys = {

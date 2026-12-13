@@ -2,8 +2,8 @@
 import '@/styles/global.css';
 import faviconSvg from '@/assets/veridia/veridia-icon.svg?url';
 import faviconPng from '@/assets/veridia/veridia-icon.png?url';
-interface Props { title: string; }
-const { title } = Astro.props;
+interface Props { title:string; theme?:'transparency'; }
+const { title, theme } = Astro.props;
 ---
 <!doctype html>
 <html lang="es">
@@ -16,5 +16,5 @@ const { title } = Astro.props;
  <meta name="description" content="Portal ciudadano de VERIDIA. Consulta la distribución de las ayudas, alertas públicas e indicadores de impacto con información anonimizada." />
  <title>{title} · Verídia</title>
  </head>
- <body class="flex min-h-dvh flex-col bg-background text-foreground antialiased"><slot /></body>
+ <body class:list={["flex min-h-dvh flex-col bg-background text-foreground antialiased",theme === "transparency" && "observatory-theme"]}><slot /></body>
 </html>

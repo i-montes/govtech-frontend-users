@@ -7,7 +7,7 @@ import { DataBar } from '@/components/shared/data-bar';
 import { summarySchema } from '@/lib/portal/schemas';
 import { formatDate, formatMillions, formatNumber, formatPercent, formatPeriod } from '@/lib/format';
 import { cn } from '@/lib/utils';
-const HybridMap = lazy(() => import('./hybrid-map').then(module => ({ default: module.HybridMap })));
+const HybridMap = lazy(() => import('@/components/shared/territorial-map/hybrid-map').then(module => ({ default: module.HybridMap })));
 const unavailableSummary = summarySchema.parse({});
 export function OverviewPanel({ period, city, onPeriod, onCity }: { period: string; city: string; onPeriod: (value: string) => void; onCity: (value: string) => void }) {
  const query = useOverview(period, city);

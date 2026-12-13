@@ -1,0 +1,16 @@
+import { useId,useState } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { PortalButton } from '@/components/shared/portal-button';
+import { cn } from '@/lib/utils';
+export type RoadmapStep={id:string;title:string;description:string;status:'complete'|'partial'|'pending'|'process';detail?:string};
+const reversedColumns=['lg:col-start-6','lg:col-start-5','lg:col-start-4','lg:col-start-3','lg:col-start-2','lg:col-start-1'];
+export function ExpandableRoadmap({title,description,steps,serpentine=false,compact=false}:{title:string;description:string;steps:RoadmapStep[];serpentine?:boolean;compact?:boolean}){
+ const [open,setOpen]=useState(false);const id=useId();
+ return <section className={cn('min-w-0 space-y-4',!compact&&'rounded-2xl border bg-muted/60 p-4 md:p-6')}><div className="space-y-2"><h2 className="text-subtitle font-semibold">{title}</h2><p className="text-secondary-copy text-muted-foreground">{description}</p></div><PortalButton variant="outline" aria-expanded={open} aria-controls={id} onClick={()=>setOpen(!open)} className="w-full justify-between text-label lg:hidden">{open?'Ocultar etapas':'Ver las '+steps.length+' etapas'}<ChevronDown className={cn('size-4 transition-transform motion-reduce:transition-none',open&&'rotate-180')} aria-hidden="true"/></PortalButton>
+ <div id={id} className={cn('relative lg:block',open?'block':'hidden')}>
+ {serpentine?<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-0 hidden size-full text-primary/40 lg:block"><path d="M25 12 C25 24 75 25 75 37 S25 50 25 62 S75 75 75 87" fill="none" stroke="currentColor" strokeWidth=".4"/></svg>:<svg viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-7 hidden h-[calc(100%-2rem)] w-full text-border lg:block"><path d={steps.length>6?'M50 0 H550 V110 H150':'M50 0 H550'} fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>}
+ <ol className={cn('grid gap-5 lg:grid-cols-6 lg:gap-x-1 lg:gap-y-6',serpentine&&'lg:grid-cols-2 lg:gap-y-2')}>{steps.map((step,i)=><li key={step.id} className={cn('relative flex min-w-0 items-start gap-4 lg:block lg:text-center',!serpentine&&i>=6&&reversedColumns[i-6],!serpentine&&i>=6&&'lg:row-start-2',serpentine&&(i%2===0?'lg:col-start-1':'lg:col-start-2'),serpentine&&i===1&&'lg:row-start-2',serpentine&&i===2&&'lg:row-start-3',serpentine&&i===3&&'lg:row-start-4')}>
+ <div className={cn('flex size-8 shrink-0 items-center justify-center rounded-full text-note font-semibold lg:mx-auto lg:mb-3',step.status==='process'?'bg-primary text-primary-foreground':step.status==='complete'?'bg-roast text-primary-foreground':step.status==='partial'?'bg-gold text-primary-foreground':'border bg-card text-muted-foreground')}>{String(i+1).padStart(2,'0')}</div>
+ <div className="min-w-0 space-y-2"><h3 className="text-label font-semibold">{step.title}</h3><p className="text-note text-muted-foreground">{step.description}</p>{step.status!=='process'&&<p className={cn('text-note font-medium wrap-anywhere',step.status==='complete'?'text-roast':step.status==='partial'?'text-gold':'text-muted-foreground')}>{step.detail??(step.status==='complete'?'Con evidencia':step.status==='partial'?'Parcial':'Pendiente')}</p>}</div>
+ </li>)}</ol></div></section>;
+}
