@@ -181,7 +181,7 @@ Antes de dar una tarea por terminada: `pnpm astro check` y `pnpm build` sin erro
 
 ## 13. Decisiones del observatorio y seguridad (conservar)
 
-- Ciudadanía conserva /transparencia; el observatorio de ocho vistas vive en /observatorio. Sistema operativo permanece vacío y no indexable.
+- Ciudadanía utiliza /ayudas; Transparencia tiene su entrada en /transparencia y conserva sus ocho vistas en /observatorio. Sistema operativo permanece vacío y no indexable.
 - Poppins y tema azul observatory-theme se aíslan de la identidad cálida de Ciudadanía. Se reutilizan tokens, shadcn y componentes compartidos; no agregar motores gráficos.
 - Gráficos: ejes y escala comunes, barras gruesas sin pistas de progreso, ranking inicial de seis registros y acceso explícito a todos. Los conceptos financieros superpuestos nunca se apilan ni suman.
 - Usar programName/programLabel de src/lib/program-names.ts. Priorizar nombre corto del contrato cuando exista; aliases únicamente por ID verificado. ProgramName conserva acceso por teclado al nombre oficial publicable. No abreviar arbitrariamente ni publicar textos identificables.

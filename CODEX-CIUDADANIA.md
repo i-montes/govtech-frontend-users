@@ -1,6 +1,6 @@
 # CODEX-CIUDADANIA
 
-Estado: IN PROGRESS. Prefetch pendiente; configuración compartida bajo coordinación.
+Estado: DONE — implementación y verificación focalizada de Ciudadanía completadas. Build consolidado final pendiente de CODEX-TRANSPARENCIA.
 Directorio físico compartido: C:\Users\ASUS\Documents\GitHub\GovTech\govtech-frontend-users. Rama main.
 No se encontraron registros de coordinación ni TASK_PROGRESS.md durante la inspección inicial.
 No se sobrescriben modificaciones preexistentes. Este registro no constituye un bloqueo automático.
@@ -97,3 +97,37 @@ Slow4G aplicado a respuestas tras hidratación (JS de DEV excluido de esta medic
 CODEX-TRANSPARENCIA confirmó en COORDINATION.md que puede probarse modo real y dejar PUBLIC_DEMO_MODE=false conforme encargo. Actualizada únicamente variable local existente; .env no se versiona. Siguiente: recargar instancia y verificar GET públicos sin demo; nunca POST de identificación real.
 
 Modo real verificado: GET /api/portal/panorama200, origen_datos reales,2ciudades disponibles, sin aviso demo y cifras renderizadas. No se inventaron ciudades ausentes. Impeccable detector focalizado devolvió[] (cero hallazgos mecánicos). Casos interceptados320: cero/null/protegido/cantidad999999999 y lista vacía, sin overflow, estados diferenciados. Ningún cambio a motores ni servicios cartográficos. AppLayout perdió aviso demo durante coordinación; retirados imports no usados dejados por ese cambio, no se restaura trabajo ajeno. Si se reactiva demo, debe conservar identificación de datos sintéticos según contrato. Solicitado a Transparencia.
+
+## Archivos del alcance Ciudadanía
+- astro.config.mjs: única opción prefetch coordinada; otros cambios globales pertenecen a Transparencia.
+- src/layouts/app-layout.astro: módulo de navegación ciudadano.
+- src/lib/portal/navigation.ts; src/components/shared/mobile-menu.tsx; src/components/shared/site-footer.astro; src/pages/impacto.astro: enlaces actualizados.
+- src/pages/index.astro; src/pages/ayudas.astro (nuevo); src/pages/transparencia.astro: composición y separación de rutas.
+- src/features/home/navigation/public-prefetch.ts (nuevo).
+- src/features/home/components/home-statistics.tsx; home-faq.astro; home-hero.astro; home-territory.tsx; data-protection.astro (nuevo); consultation-shortcut.astro (nuevo).
+- src/features/my-support/components/support-form.tsx.
+- src/features/transparency/components/overview-panel.tsx; consultation-summary.tsx; transparency-explorer.tsx; territorial-comparison.tsx (nuevo). Esta feature histórica corresponde a Ayudas de Ciudadanía, no a las ocho vistas de features/observatory.
+- .env local: valor de variables ya existentes, sin versionar ni secretos nuevos.
+- CODEX-CIUDADANIA.md: progreso propio. Evidencia solo en output/playwright (ignorado).
+
+## Componentes y conexiones reutilizados
+Skeleton, Metric, QueryStatus, Field/FieldLabel/FieldError, Input, PortalSelect, PortalButton, PortalLink, menú Sheet existente, MobileFaq, iconos lucide. Astro prefetch nativo y SVG para gráficos, sin dependencias ni lockfiles nuevos.
+Servicios públicos existentes: panorama, territorio, impacto, consulta agregada y catálogos por apiFetch/proxy/SWR/Zod. Contrato POST WhatsApp, hook, schema y ruta específica aportados por sesión coordinada CODEX-WHATSAPP; no se duplicaron clientes ni mapas.
+
+## Pendientes de coordinación y límites
+Check/build consolidado solicitado a CODEX-TRANSPARENCIA tras última corrección. Actualizar decisión de rutas en AGENTS13 para evitar restaurar colisión futura. Backend debe confirmar límites por IP del proxy y anonimización en origen; no se inventaron cabeceras de IP. La reutilización fromPrefetchCache no se observó en DEV; no se afirma caché de producción sin prueba. Hardware móvil, WhatsApp nativo y Web Vitals de usuarios no medidos.
+
+## READY FOR FINAL CHECK / BUILD — sin más cambios funcionales
+Última comprobación real: foco CTA=document-type y CTA oculto, gráfico real de Ayudas visible, mapa de Transparencia .leaflet-container=1, Sistema operativo200/noindex; evidencia ciudadania-final-real.txt. El test de overflow final corresponde a la página activa de Transparencia; los checks previos verificaron Inicio y Ayudas por separado.
+Código congelado salvo corrección de fallo. CODEX-TRANSPARENCIA es responsable del check/build consolidado; solicitado por mensajes de coordinación. No se ejecutará otro build desde Ciudadanía.
+
+## CIERRE — DONE (alcance Ciudadanía)
+- pnpm astro check final ejecutado el 13/12/2026, 11:13:42 local: 149 archivos, 0 errores, 0 warnings y 0 hints.
+- git diff --check focalizado sin errores; no hay modificaciones de package.json ni pnpm-lock.yaml por Ciudadanía.
+- Build anterior coordinado resultó EXIT0, pero es anterior a las últimas correcciones de foco/reset/espaciado. NO se presenta como build consolidado del estado final. Solicitud final a CODEX-TRANSPARENCIA pendiente de resultado, documentada en COORDINATION.md. No se duplicó el build desde Ciudadanía.
+- Navegador de pruebas propio cerrado. Se detiene únicamente el proceso API Astro propio del puerto4322, verificado por línea de comando; no se toca4321, reservado al usuario.
+- No commits, push, merge, rebase, reset, stash, cambios de rama ni deploy.
+- Limitaciones finales: hardware iOS/Android y app WhatsApp no disponibles; envío201/400/429/red probado con interceptación y datos ficticios, sin consulta real de identificación; caché de prefetch de producción y métricas Web Vitals no medidas. Estado general de entrega integral pendiente del build final de Transparencia; implementación Ciudadanía DONE.
+
+## Cambio posterior al cierre — coordinación WhatsApp
+La sesión CODEX-WHATSAPP informa aprobación posterior del usuario para cambiar únicamente support-form.tsx: sustituye la confirmación/enlace manual por window.location.assign del enlace validado tras POST explícito. Informa limpieza de documentos con resetField y token con mutation.reset, check sin errores y pruebas interceptadas iPhone/Android201/400/429/red/URL insegura. Esas verificaciones pertenecen a dicha sesión, no se repiten ni se atribuyen a Ciudadanía. Su build final está en curso según el mensaje de coordinación. La evidencia anterior de Ciudadanía describe el flujo manual anterior; no debe presentarse como prueba del comportamiento posterior. Ciudadanía no modifica ni revierte este cambio autorizado.4321 reservado al usuario; servidor4322 propio de Ciudadanía ya detenido.
