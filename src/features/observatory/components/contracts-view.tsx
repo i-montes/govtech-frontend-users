@@ -1,6 +1,6 @@
 import { GroupedBarChart } from './grouped-bar-chart';
 import { programName } from '@/lib/program-names';
-import { ProgramName } from './program-name';
+import { ProgramName, ProgramDetails } from './program-name';
 import { QueryStatus } from '@/components/shared/query-status';
 import { formatMoney,formatNumber } from '@/lib/format';
 import { metricValue } from '@/lib/portal/public-schemas';
@@ -12,7 +12,7 @@ export function ContractsView(){
  const query=useContracts();const {city,ready}=useTerritory();
  return <div className="space-y-7"><PageIntroduction title="Contratos" description="Explora los instrumentos contractuales y la evidencia disponible para ejecutar los programas."><p>Contratos que ejecutan programas de apoyo y los documentos que permiten verificar sus obligaciones. El valor contratado no representa necesariamente dinero pagado o entregado.</p></PageIntroduction><QueryStatus {...query} isLoading={query.isLoading||!ready} onRetry={()=>void query.mutate()}>{data=><><MetricSummary items={[{label:'Contratos registrados',value:formatNumber(data.inventario.contratos),note:'Inventario territorial del backend.'},{label:'Relaciones en la vista',value:formatNumber(data.relaciones_con_programas),note:'Vínculos entre programas y contratos.'},{label:'Programas con contratos',value:formatNumber(data.programas_con_contratos)}]}/>
  <GroupedBarChart items={data.por_programa.map(p=>({id:p.programa_id,label:programName(p),contracted:p.valor_contratado,paid:p.pagado_secop}))}/>
- <ResponsiveDataTable title="Montos contratados y pagados" description="Relación programa–contratación disponible." rows={data.por_programa} rowKey={r=>r.programa_id} resetKey={city} columns={[
+ <ResponsiveDataTable title="Montos contratados y pagados" description="Relación programa–contratación disponible." rows={data.por_programa} rowDetails={{label: programName, render: row => <ProgramDetails program={row}/>}} rowKey={r=>r.programa_id} resetKey={city} columns={[
  {key:'program',label:'Programa',description:'Programa al que se vinculan los contratos.',render:r=><ProgramName program={r}/>},
  {key:'count',label:'N.º contratos',description:'Cantidad de contratos asociados.',render:r=>formatNumber(r.contratos)},
  {key:'value',label:'Valor contratado',description:'Valor de los contratos, en COP.',render:r=>formatMoney(metricValue(r.valor_contratado))},

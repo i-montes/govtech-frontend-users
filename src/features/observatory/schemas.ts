@@ -16,7 +16,26 @@ export const communeSchema = z.object({municipio:z.string(),comuna:z.string().nu
 export const territorialSchema = z.object({origen_datos:origin,ciudad:z.string().nullable(),agrupaciones:z.number(),celdas_suprimidas:z.number(),mayor_grupo:z.object({municipio:z.string(),comuna:z.string().nullable(),personas:amount,monto:amount}).nullable(),comunas:z.array(communeSchema)});
 export const beneficiariesSchema = z.object({origen_datos:origin,ciudad:z.string().nullable(),total_personas:amount,por_numero_de_programas:z.array(z.object({programas:z.string(),etiqueta:z.string(),suprimido:z.boolean().optional(),personas:amount.optional(),pct:amount.optional()})),combinaciones:z.array(z.object({programa_a:z.string(),nombre_a:z.string(),programa_b:z.string(),nombre_b:z.string(),personas:amount.optional(),suprimido:z.boolean().optional()})),subsidios_por_persona:z.array(z.object({programas:z.string(),rango:z.string(),etiqueta:z.string(),personas:amount.optional(),monto:amount.optional(),promedio:amount.optional(),suprimido:z.boolean().optional()}))});
 export const contractsSchema = z.object({territorio:territory,inventario:z.object({contratos:z.number(),valor:amount,pagado:amount,con_alertas_abiertas:z.number()}),por_alcance:z.array(z.object({alcance:z.string(),contratos:z.number(),valor:amount})),relaciones_con_programas:z.number(),programas_con_contratos:z.number(),por_programa:z.array(z.object({programa_id:z.string(),nombre:z.string(),nombre_corto:z.string().nullable().optional(),categoria:z.string().nullable().optional(),foco:z.string(),contratos:z.number(),valor_contratado:amount,pagado_secop:amount}))});
-export const moneyRouteSchema = z.object({territorio:territory,programa:z.string().nullable(),programas:z.number(),etapas:z.array(z.object({orden:z.number(),etapa:z.string(),titulo:z.string(),descripcion:z.string(),evidencia_esperada:z.string(),monto:amount,programas_con_dato:z.number(),nota:z.string().optional()})),indicadores:z.object({a_usuarios_publicado:amount,pagado_secop:amount,brecha_sin_soporte:amount})});
+const moneyRouteEvidenceSchema = z.object({
+ tipo:z.enum(['documento_secop','proceso_secop','acto','proyecto','fuente']), titulo:z.string(),
+ url:z.url().nullable(), fecha:z.string().nullable(),
+ fecha_tipo:z.enum(['carga','firma','acto','factura','corte','dato']).nullable(),
+ contrato_id:z.string().nullable(), nota:z.string().nullable().optional(),
+});
+const moneyRouteStageSchema = z.object({
+ orden:z.number(), etapa:z.string(), titulo:z.string(), descripcion:z.string(),
+ evidencia_esperada:z.string(), monto:amount, programas_con_dato:z.number().optional(), nota:z.string().optional(),
+ evidencia_publicada:z.boolean().optional(), evidencias_total:z.number().int().nonnegative().optional(),
+ evidencias:z.array(moneyRouteEvidenceSchema).optional(),
+ eslabones:z.array(z.object({eslabon:z.string(),estado:z.enum(['si','parcial','no','pendiente','no_aplica','sin_dato']),falta:z.string().nullable()})).optional(),
+});
+export const moneyRouteSchema = z.object({
+ territorio:territory,
+ programa:z.union([z.string(),z.object({programa_id:z.string(),nombre:z.string()})]).nullable(),
+ programas:z.number().optional(), etapas:z.array(moneyRouteStageSchema),
+ indicadores:z.object({a_usuarios_publicado:amount,pagado_secop:amount,brecha_sin_soporte:amount}),
+ flujos:z.array(z.object({etapa:z.string(),tipos:z.array(z.object({tipo:z.string(),tramos:z.number().int().nonnegative(),monto:amount,sin_soporte:z.object({tramos:z.number().int().nonnegative(),monto:amount})}))})).optional(),
+});
 export const controlSchema = z.object({origen_datos:origin,territorio:territory,verificaciones:verification,medidas_total:z.number(),medidas_con_resultados:z.number(),alertas_abiertas:alerts,medidas:z.array(z.object({regla:z.string(),grupo:z.string(),objeto:z.string(),nombre:z.string(),simulacion:z.boolean(),resultados:z.object({cumple:z.number(),no_cumple:z.number(),sin_info:z.number(),no_aplica:z.number()}).nullable(),evaluaciones:z.number().nullable()}))});
 export type Overview = z.infer<typeof overviewSchema>;
 export type Programs = z.infer<typeof programsSchema>;

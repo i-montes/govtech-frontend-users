@@ -2,7 +2,7 @@ import { PortalButton } from '@/components/shared/portal-button';
 import { Input } from '@/components/ui/input';
 import { Field,FieldLabel } from '@/components/ui/field';
 import { programName } from '@/lib/program-names';
-import { ProgramName } from './program-name';
+import { ProgramName, ProgramDetails } from './program-name';
 import { useState } from 'react';
 import { QueryStatus } from '@/components/shared/query-status';
 import { PortalSelect } from '@/components/shared/portal-select';
@@ -30,7 +30,7 @@ export function ProgramsView(){
  <DonutChart title="¿A quiénes se dirigen los programas?" description={'Distribución por foco de las '+data.total+' líneas del territorio.'} totalLabel="líneas del catálogo" items={data.por_foco.map(f=>({id:f.foco,label:focusLabel(f.foco),value:f.programas,display:formatNumber(f.programas)+' · '+formatPercent(f.pct*100)}))}/>
  <div className="grid gap-4 sm:grid-cols-2"><Field><FieldLabel htmlFor="program-search">Buscar programa</FieldLabel><Input id="program-search" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Nombre del programa"/></Field><PortalSelect id="program-focus" label="Filtrar por población objetivo" value={focus} onChange={setFocus} options={data.por_foco.map(f=>({id:f.foco,nombre:focusLabel(f.foco)}))}/></div>
  <PortalButton variant="outline" onClick={()=>{setFocus('');setSearch('');}}>Restablecer filtros</PortalButton>
- <ResponsiveDataTable title="Catálogo de programas" description={data.total+' programas en el territorio; '+data.inventario+' en el inventario general.'} columns={programColumns} rows={data.programas.filter(p=>(!focus||p.foco===focus)&&(!search||(programName(p)+' '+p.nombre).toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es'))))} rowKey={r=>r.programa_id} resetKey={city+focus+search} note="Un monto no disponible no equivale a cero. El valor contratado no equivale al monto pagado."/>
+ <ResponsiveDataTable title="Catálogo de programas" description={data.total+' programas en el territorio; '+data.inventario+' en el inventario general.'} rowDetails={{label: programName, render: row => <ProgramDetails program={row}/>}} columns={programColumns} rows={data.programas.filter(p=>(!focus||p.foco===focus)&&(!search||(programName(p)+' '+p.nombre).toLocaleLowerCase('es').includes(search.toLocaleLowerCase('es'))))} rowKey={r=>r.programa_id} resetKey={city+focus+search} note="Un monto no disponible no equivale a cero. El valor contratado no equivale al monto pagado."/>
  </>;
  }}</QueryStatus></div>;
 }

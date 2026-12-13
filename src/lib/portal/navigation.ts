@@ -1,3 +1,5 @@
+export const supportPortalUrl = 'https://govtech-frontend-admin.i-montes.workers.dev/';
+
 export const navigation = [
  { href: '/', label: 'Inicio', active: (path: string) => path === '/' },
  { href: '/ayudas', label: 'Ayudas', active: (path: string) => path.startsWith('/ayudas') },

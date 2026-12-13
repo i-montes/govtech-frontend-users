@@ -1,5 +1,12 @@
-import { programName,type ProgramIdentity } from '@/lib/program-names';
-export function ProgramName({program}:{program:ProgramIdentity}){
- const short=programName(program);
- return <div className="min-w-0 space-y-1"><span className="font-medium">{short}</span><details className="text-note"><summary className="min-h-11 cursor-pointer py-3 text-primary underline underline-offset-4">Ver información del programa</summary><dl className="space-y-2 rounded-lg bg-muted p-3 text-left"><div><dt className="font-semibold">Nombre oficial</dt><dd className="wrap-anywhere">{program.nombre}</dd></div><div><dt className="font-semibold">Identificador</dt><dd className="wrap-anywhere">{program.programa_id}</dd></div></dl></details></div>;
+import { programName, type ProgramIdentity } from '@/lib/program-names';
+
+export function ProgramName({ program }: { program: ProgramIdentity }) {
+ return <span className="font-medium">{programName(program)}</span>;
+}
+
+export function ProgramDetails({ program }: { program: ProgramIdentity }) {
+ return <dl className="grid min-w-0 gap-2 sm:grid-cols-[minmax(0,10rem)_minmax(0,1fr)] sm:gap-4">
+  <dt className="font-semibold text-foreground">Nombre oficial</dt>
+  <dd className="min-w-0 wrap-anywhere text-foreground">{program.nombre}</dd>
+ </dl>;
 }

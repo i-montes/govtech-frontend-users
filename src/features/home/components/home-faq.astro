@@ -1,7 +1,7 @@
 ---
 import { frequentlyAskedQuestions } from '@/features/home/faq';
-import { env } from '@/lib/env';
-import { MessageCircle } from 'lucide-react';
+import { supportPortalUrl } from '@/lib/portal/navigation';
+import { Headset } from 'lucide-react';
 import PortalLink from '@/components/shared/portal-link.astro';
 import { MobileFaq } from '@/features/home/components/mobile-faq';
 ---
@@ -9,6 +9,6 @@ import { MobileFaq } from '@/features/home/components/mobile-faq';
  <div><p class="text-secondary-copy font-semibold text-mineral">PREGUNTAS FRECUENTES</p><h2 id="faq-title" class="mt-4 font-semibold text-section">Lo que necesitas saber.</h2><p class="mt-5 hidden text-lg leading-relaxed text-muted-foreground md:block">Resuelve tus dudas sobre las ayudas, la verificación y el uso de la información pública.</p></div>
  <div class="md:hidden"><MobileFaq client:visible /></div>
  <div class="hidden md:block">{frequentlyAskedQuestions.map(([question, answer]) => <article class="border-t py-5 last:border-b"><h3 class="font-semibold text-subtitle">{question}</h3><p class="mt-2 leading-relaxed text-muted-foreground xl:text-[17px]">{answer}</p></article>)}</div>
- <aside class="space-y-3 border-t pt-5 xl:col-start-2"><h3 class="font-semibold text-subtitle">Reportar un problema</h3><p class="max-w-prose text-secondary-copy text-muted-foreground">Si tienes dificultades con una consulta o encuentras información incorrecta, podemos orientarte por WhatsApp.</p>{env.PUBLIC_WHATSAPP_NUMBER && <PortalLink href={'https://wa.me/' + env.PUBLIC_WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hola, necesito ayuda con una consulta en Veridia.')} target="_blank" rel="noopener noreferrer" data-astro-prefetch="false" class="gap-2"><MessageCircle className="size-5" aria-hidden="true" />Reportar un problema<span class="sr-only"> (abre WhatsApp)</span></PortalLink>}</aside>
+ <aside class="space-y-3 border-t pt-5 xl:col-start-2"><h3 class="font-semibold text-subtitle">Reportar un problema</h3><p class="max-w-prose text-secondary-copy text-muted-foreground">Si tienes dificultades con una consulta o encuentras información incorrecta, puedes abrir el portal de soporte.</p><PortalLink href={supportPortalUrl} target="_blank" rel="noopener noreferrer" data-astro-prefetch="false" class="gap-2"><Headset className="size-5" aria-hidden="true" />Reportar un problema<span class="sr-only"> (abre Soporte en una nueva pestaña)</span></PortalLink></aside>
 </section>
 

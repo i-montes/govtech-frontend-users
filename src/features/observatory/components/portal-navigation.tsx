@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ArrowUpRight, House, LockKeyhole, Menu, X } from 'lucide-react';
+import { supportPortalUrl } from '@/lib/portal/navigation';
+import { ArrowUpRight, House, Headset, Menu, X } from 'lucide-react';
 import { Sheet,SheetContent,SheetTrigger,SheetTitle,SheetDescription,SheetClose } from '@/components/ui/sheet';
 import { PortalButton } from '@/components/shared/portal-button';
 import { PortalSelect } from '@/components/shared/portal-select';
@@ -10,7 +11,7 @@ import { observatoryNavigation,observatoryHref,type ObservatorySection } from '.
 import { useTerritory,useTerritories,useOverview } from '../api/queries';
 import { formatDate } from '@/lib/format';
 import { isDemo } from '@/lib/portal/query';
-export function PortalLinks({close}:{close?:()=>void}){return <nav aria-label="Otros portales de Veridia" className="grid gap-1 border-t pt-3"><a href="/" onClick={close} className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-label hover:bg-accent"><House className="size-4 shrink-0" aria-hidden="true"/>Visitar portal de ciudadanía<ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true"/></a><a href="/sistema-operativo" onClick={close} className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-label hover:bg-accent"><LockKeyhole className="size-4 shrink-0" aria-hidden="true"/>Acceder al sistema operativo<ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true"/></a></nav>;}
+export function PortalLinks({close}:{close?:()=>void}){return <nav aria-label="Otros portales de Veridia" className="grid gap-1 border-t pt-3"><a href="/" onClick={close} className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-label hover:bg-accent"><House className="size-4 shrink-0" aria-hidden="true"/>Visitar portal de ciudadanía<ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true"/></a><a href={supportPortalUrl} target="_blank" rel="noopener noreferrer" onClick={close} className="flex min-h-11 items-center gap-2 rounded-md px-3 py-2 text-label hover:bg-accent"><Headset className="size-4 shrink-0" aria-hidden="true"/>Soporte<ArrowUpRight className="ml-auto size-4 shrink-0" aria-hidden="true"/></a></nav>;}
 function Links({section,close}:{section:ObservatorySection;close?:()=>void}){const {city}=useTerritory();return <nav aria-label="Secciones de Transparencia" className="grid gap-1">{observatoryNavigation.map(item=><a key={item.id} href={observatoryHref(item.slug,city||'Cali')} aria-current={item.id===section?'page':undefined} onClick={close} className={cn('flex min-h-11 items-center gap-3 rounded-md px-3 py-3 text-label font-medium transition-colors motion-reduce:transition-none',item.id===section?'bg-primary text-primary-foreground':'hover:bg-accent')}><item.icon className="size-4 shrink-0" aria-hidden="true"/>{item.label}</a>)}</nav>;}
 export function ObservatoryNavigation({section,mobile=false}:{section:ObservatorySection;mobile?:boolean}){
  const [open,setOpen]=useState(false);
