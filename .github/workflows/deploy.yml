@@ -20,7 +20,7 @@ jobs:
       # URL pública del backend; se incrusta en el build. Definir en Settings → Variables.
       PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
       PUBLIC_WHATSAPP_NUMBER: ${{ vars.PUBLIC_WHATSAPP_NUMBER }}
-      PUBLIC_DEMO_MODE: ${{ vars.PUBLIC_DEMO_MODE || 'false' }}
+      PUBLIC_DEMO_MODE: ${{ vars.PUBLIC_DEMO_MODE || 'true' }}
     steps:
       - uses: actions/checkout@v6
       - uses: pnpm/action-setup@v4
