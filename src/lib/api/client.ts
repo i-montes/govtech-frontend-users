@@ -62,5 +62,10 @@ export async function apiFetch<T = unknown>(path: string, options: ApiRequestOpt
 		throw new ApiError(message, response.status, data);
 	}
 
-	return schema ? schema.parse(data) : (data as T);
+	if (schema) {
+        const validated = schema.safeParse(data);
+        if (!validated.success) throw new ApiError('La información recibida no tiene el formato esperado. Intenta de nuevo más tarde.', 502);
+        return validated.data;
+    }
+    return data as T;
 }

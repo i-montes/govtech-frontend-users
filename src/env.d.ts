@@ -5,7 +5,7 @@ declare namespace App {
 }
 
 interface ImportMetaEnv {
-	readonly PUBLIC_API_URL: string;
+	readonly PUBLIC_API_URL: string; readonly PUBLIC_DATA_MODE: "demo" | "api";
 }
 
 interface ImportMeta {

@@ -1,0 +1,10 @@
+---
+import AppLayout from '@/layouts/app-layout.astro';
+import { ImpactIndicators } from '@/features/impact/components/impact-indicators';
+import { pageWidth } from '@/lib/portal/styles';
+import { ArrowRight } from 'lucide-react';
+---
+<AppLayout title="Impacto"><div class:list={[pageWidth, 'space-y-9 py-7 xl:py-10']}><ImpactIndicators client:visible />
+ <section class="space-y-3 p-5 xl:py-9"><h2 class="text-[26px] font-semibold text-petrol xl:text-4xl">Cada ayuda cuenta.</h2><p class="text-sm leading-relaxed text-muted-foreground xl:text-lg">Seguimos trabajando para que los recursos lleguen a más personas.</p><a href="/transparencia" class="flex min-h-12 items-center justify-between gap-4 text-sm font-semibold text-petrol">Ver distribución de ayudas<ArrowRight aria-hidden="true" className="size-5 shrink-0" /></a></section>
+ </div></AppLayout>
+

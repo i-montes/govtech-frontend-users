@@ -6,7 +6,7 @@
     "./.cloudflare/types/index.d.ts"
   ],
   "exclude": [
-    "dist"
+    "dist", "output", ".playwright-cli"
   ],
   "compilerOptions": {
     "jsx": "react-jsx",

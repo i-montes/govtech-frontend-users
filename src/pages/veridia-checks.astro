@@ -1,0 +1,12 @@
+---
+import AppLayout from '@/layouts/app-layout.astro';
+import { StressPreview } from '@/components/shared/stress-preview';
+import { stressStates } from '@/lib/portal/stress-fixtures';
+import { pageWidth } from '@/lib/portal/styles';
+export const prerender = false;
+if (!import.meta.env.DEV) return new Response(null, { status: 404 });
+const requested = Astro.url.searchParams.get('data');
+const initial = stressStates.find(value => value === requested) ?? 'demo';
+---
+<AppLayout title="Pruebas de desarrollo"><div class:list={[pageWidth, 'py-8']}><StressPreview initial={initial} client:load /></div></AppLayout>
+

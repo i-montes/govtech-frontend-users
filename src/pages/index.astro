@@ -1,7 +1,22 @@
 ---
 import AppLayout from '@/layouts/app-layout.astro';
+import HomeHero from '@/features/home/components/home-hero.astro';
+import { HomeStatistics } from '@/features/home/components/home-statistics';
+import { HomeTerritory } from '@/features/home/components/home-territory';
+import HomeFaq from '@/features/home/components/home-faq.astro';
+import { SupportForm } from '@/features/my-support/components/support-form';
+import { ShieldCheck } from 'lucide-react';
+import { pageWidth } from '@/lib/portal/styles';
 ---
-
 <AppLayout title="Inicio">
-	<p class="text-muted-foreground">GovTech · portal de usuarios.</p>
+ <HomeHero />
+ <div class:list={[pageWidth, 'flex flex-col gap-8 pt-8 md:gap-10 xl:gap-12 xl:pt-12']}>
+ <HomeStatistics client:visible />
+ <section id="consulta-ciudadana" aria-labelledby="consultation-title" class="grid scroll-mt-32 gap-6 bg-soft-green px-3 py-6 md:p-6 xl:grid-cols-[0.9fr_1.1fr] xl:gap-16 xl:p-10">
+ <div class="space-y-4 xl:space-y-5"><p class="text-sm font-semibold text-mineral">CONSULTA CIUDADANA</p><h2 id="consultation-title" class="text-[28px] leading-[1.45] font-semibold md:text-4xl xl:text-[40px]">Consulta tus ayudas de forma más sencilla.</h2><p class="leading-relaxed text-muted-foreground md:text-lg">Completa los datos de tu documento para preparar tu consulta y continuar en WhatsApp, sin tener que escribirlos nuevamente.</p><div class="flex items-start gap-3 text-sm leading-relaxed text-petrol"><ShieldCheck className="mt-1 size-5 shrink-0" aria-hidden="true" /><p>Tus datos de identificación no forman parte de las estadísticas públicas. Consulta únicamente canales oficiales.</p></div></div>
+ <SupportForm client:load />
+ </section>
+ <HomeTerritory client:visible />
+ <HomeFaq />
+ </div>
 </AppLayout>

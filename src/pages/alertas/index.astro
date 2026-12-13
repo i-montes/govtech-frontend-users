@@ -1,0 +1,7 @@
+---
+import AppLayout from '@/layouts/app-layout.astro';
+import { AlertsSearch } from '@/features/alerts/components/alerts-search';
+import { pageWidth } from '@/lib/portal/styles';
+---
+<AppLayout title="Alertas públicas"><div class:list={[pageWidth, 'min-h-[780px] py-7 xl:min-h-[850px] xl:py-10']}><AlertsSearch client:load /></div></AppLayout>
+

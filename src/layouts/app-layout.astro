@@ -1,21 +1,15 @@
 ---
-import BaseLayout from './base-layout.astro';
-
-interface Props {
-	title: string;
-}
-
+import BaseLayout from '@/layouts/base-layout.astro';
+import SiteHeader from '@/components/shared/site-header.astro';
+import SiteFooter from '@/components/shared/site-footer.astro';
+import { env } from '@/lib/env';
+import { pageWidth } from '@/lib/portal/styles';
+interface Props { title: string; }
 const { title } = Astro.props;
 ---
-
-<!-- BORRADOR: aquí irán header y navegación (Zustand: useUiStore). -->
 <BaseLayout title={title}>
-	<div class="mx-auto flex max-w-6xl flex-col gap-6 p-6">
-		<header class="flex items-center justify-between">
-			<h1 class="text-2xl font-semibold tracking-tight">{title}</h1>
-		</header>
-		<main class="flex flex-col gap-6">
-			<slot />
-		</main>
-	</div>
+ <a href="#contenido" class="sr-only fixed top-2 left-2 z-60 rounded-md bg-background p-4 font-semibold focus:not-sr-only">Saltar al contenido</a>
+ <SiteHeader />
+ <main id="contenido" tabindex="-1" class="flex-1 outline-none"><slot /></main>
+ <SiteFooter />
 </BaseLayout>

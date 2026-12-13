@@ -1,0 +1,12 @@
+---
+import AppLayout from '@/layouts/app-layout.astro';
+import AlertDetail from '@/features/alerts/components/alert-detail.astro';
+import { getPublicAlert } from '@/features/alerts/api/server';
+import { pageWidth } from '@/lib/portal/styles';
+export const prerender = false;
+const reference = Astro.params.reference ?? '';
+const result = await getPublicAlert(reference);
+Astro.response.status = result.status;
+---
+<AppLayout title={reference + ' · Detalle de alerta'}><div class:list={[pageWidth, 'py-7 xl:py-10']}><AlertDetail reference={reference} data={result.data} message={result.message} /></div></AppLayout>
+
