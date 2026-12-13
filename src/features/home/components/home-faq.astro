@@ -3,8 +3,8 @@ import { frequentlyAskedQuestions } from '@/features/home/faq';
 import { MobileFaq } from '@/features/home/components/mobile-faq';
 ---
 <section aria-labelledby="faq-title" class="grid gap-6 xl:grid-cols-[370px_1fr] xl:gap-14">
- <div><p class="text-sm font-semibold text-mineral">PREGUNTAS FRECUENTES</p><h2 id="faq-title" class="mt-4 text-[28px] leading-snug font-semibold xl:text-[40px]">Lo que necesitas saber.</h2><p class="mt-5 hidden text-lg leading-relaxed text-muted-foreground md:block">Resuelve tus dudas sobre las ayudas, la verificación y el uso de la información pública.</p></div>
+ <div><p class="text-secondary-copy font-semibold text-mineral">PREGUNTAS FRECUENTES</p><h2 id="faq-title" class="mt-4 font-semibold text-section">Lo que necesitas saber.</h2><p class="mt-5 hidden text-lg leading-relaxed text-muted-foreground md:block">Resuelve tus dudas sobre las ayudas, la verificación y el uso de la información pública.</p></div>
  <div class="md:hidden"><MobileFaq client:visible /></div>
- <div class="hidden md:block">{frequentlyAskedQuestions.map(([question, answer]) => <article class="border-t py-5 last:border-b"><h3 class="text-lg font-semibold xl:text-xl">{question}</h3><p class="mt-2 leading-relaxed text-muted-foreground xl:text-[17px]">{answer}</p></article>)}</div>
+ <div class="hidden md:block">{frequentlyAskedQuestions.map(([question, answer]) => <article class="border-t py-5 last:border-b"><h3 class="font-semibold text-subtitle">{question}</h3><p class="mt-2 leading-relaxed text-muted-foreground xl:text-[17px]">{answer}</p></article>)}</div>
 </section>
 

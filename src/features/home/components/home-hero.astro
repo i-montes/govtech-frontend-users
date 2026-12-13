@@ -17,13 +17,13 @@ const desktopSrcset = desktopImages.map(image => currentImageUrl(image.src) + ' 
 ---
 <section aria-labelledby="hero-title" class="bg-hero xl:bg-hero-wash pt-12 md:pt-14 xl:pt-20">
  <div class:list={[pageWidth, 'flex flex-col items-center gap-4 px-3 text-center']}>
- <p class="text-xs font-semibold text-roast md:text-[13px] xl:text-sm">TRANSPARENCIA PARA TODOS</p>
- <h1 id="hero-title" class="max-w-[980px] text-[32px] leading-[1.12] font-bold md:text-[44px] xl:text-[60px]"><span class="xl:block">Las ayudas,</span> a la vista de todos.</h1>
- <p class="max-w-[780px] text-lg leading-relaxed text-roast xl:text-xl"><span class="xl:hidden">Conoce cómo se distribuyen las ayudas y qué información se ha verificado.</span><span class="hidden xl:inline">Conoce cómo se distribuyen los recursos, qué información ha sido verificada y cómo podemos construir una distribución más justa.</span></p>
+ <p class="text-note font-semibold text-roast md:text-[13px] xl:text-secondary-copy">TRANSPARENCIA PARA TODOS</p>
+ <h1 id="hero-title" class="max-w-[980px] font-bold text-display"><span class="xl:block">Las ayudas,</span> a la vista de todos.</h1>
+ <p class="max-w-[780px] text-subtitle leading-relaxed text-roast"><span class="xl:hidden">Conoce cómo se distribuyen las ayudas y qué información se ha verificado.</span><span class="hidden xl:inline">Conoce cómo se distribuyen los recursos, qué información ha sido verificada y cómo podemos construir una distribución más justa.</span></p>
  <div class="mt-1 grid w-full gap-2.5 md:flex md:justify-center xl:mt-2">
- <PortalLink href="#consulta-ciudadana" class="gap-2 min-h-13 min-[375px]:text-base md:px-3 md:text-sm xl:px-6 xl:text-base"><MessageCircle aria-hidden="true" className="size-5" />Consultar mis ayudas</PortalLink>
- <PortalLink href="/transparencia" class="bg-foreground text-warm-white hover:bg-roast min-h-13 min-[375px]:text-base md:px-3 md:text-sm xl:px-6 xl:text-base">Ver distribución de ayudas</PortalLink>
- <PortalLink href="/alertas" variant="outline" class="border-roast bg-background text-foreground min-h-13 min-[375px]:text-base md:px-3 md:text-sm xl:px-6 xl:text-base">Ver alertas públicas</PortalLink>
+ <PortalLink href="#consulta-ciudadana" class="gap-2 min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body"><MessageCircle aria-hidden="true" className="size-5" />Consultar mis ayudas</PortalLink>
+ <PortalLink href="/transparencia" class="bg-foreground text-warm-white hover:bg-roast min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body">Ver distribución de ayudas</PortalLink>
+ <PortalLink href="/alertas" variant="outline" class="border-roast bg-background text-foreground min-h-13 min-[375px]:text-body md:px-3 md:text-secondary-copy xl:px-6 xl:text-body">Ver alertas públicas</PortalLink>
  </div>
  </div>
  <picture class="mt-6 block w-full md:mx-auto md:w-[calc(100%-66px)] md:max-w-[1246px] xl:mt-12 xl:w-[calc(100%-128px)]">

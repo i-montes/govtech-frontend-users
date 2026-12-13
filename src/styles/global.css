@@ -1,12 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "leaflet/dist/leaflet.css" layer(base);
 @import "@fontsource/poppins/latin-400.css";
 @import "@fontsource/poppins/latin-500.css";
 @import "@fontsource/poppins/latin-600.css";
 @import "@fontsource/poppins/latin-700.css";
 @custom-variant dark (&:is(.dark *));
 @theme inline { --background-image-hero-wash: linear-gradient(180deg, var(--warm-white) 0%, var(--hero) 18%, var(--hero) 90%, var(--background) 100%);
+
+ --text-display: clamp(2rem, 1.4rem + 2.4vw, 3.5rem); --text-display--line-height: 1.15;
+ --text-page: clamp(1.625rem, 1.25rem + 1.4vw, 2.5rem); --text-page--line-height: 1.25;
+ --text-section: clamp(1.375rem, 1.125rem + 1vw, 2rem); --text-section--line-height: 1.3;
+ --text-subtitle: clamp(1.125rem, 1rem + .4vw, 1.375rem); --text-subtitle--line-height: 1.4;
+ --text-body: 1rem; --text-body--line-height: 1.65;
+ --text-secondary-copy: .875rem; --text-secondary-copy--line-height: 1.6;
+ --text-label: .875rem; --text-label--line-height: 1.45;
+ --text-note: .75rem; --text-note--line-height: 1.6;
+ --text-metric: clamp(2rem, 1.8rem + 1.3vw, 3.25rem); --text-metric--line-height: 1.2;
+ --text-impact: clamp(2.25rem, 1.5rem + 3vw, 4.5rem); --text-impact--line-height: 1.2;
+ --color-map-green-1: var(--map-green-1); --color-map-green-2: var(--map-green-2); --color-map-green-3: var(--map-green-3); --color-map-green-4: var(--map-green-4); --color-map-green-5: var(--map-green-5);
  --font-sans: 'Poppins', sans-serif;
  --font-heading: var(--font-sans);
  --color-background: var(--background); --color-foreground: var(--foreground);
@@ -27,6 +40,7 @@
  --radius-sm: 4px; --radius-md: 6px; --radius-lg: 8px; --radius-xl: 12px; --radius-2xl: 16px;
 }
 :root {
+ --map-green-1: #E3F0E6; --map-green-2: #B9D6C1; --map-green-3: #83B592; --map-green-4: #4B8F66; --map-green-5: #256D4B;
  --background: #FFFFFF; --foreground: #39271E; --card: #FFFFFF; --warm-white: #FFFCF7;
  --primary: #256D4B; --roast: #68452E; --cream: #F7F1E7; --sand: #F0E8E0;
  --gold: #8B652A; --mineral: #48636C; --petrol: #344B50; --terracotta: #A05B4D;
@@ -38,7 +52,7 @@
 @layer base {
  * { @apply border-border outline-ring/50; }
  html { @apply font-sans scroll-pt-36; }
- body { @apply bg-background text-foreground antialiased; }
+ body { @apply bg-background text-foreground text-body antialiased; }
 
  a, button, input, select, textarea { @apply touch-manipulation; }
  a:focus-visible, button:focus-visible, summary:focus-visible { @apply outline-2 outline-offset-4 outline-ring; }

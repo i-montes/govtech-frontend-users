@@ -39,6 +39,7 @@ export const publicPanoramaSchema = z.object({
  ciudad_id: city.municipio, ciudad_nombre: city.municipio,
  total_atendidos: city.suprimido === true ? 'protected' as const : metricValue(city.atendidos),
  porcentaje_participacion: city.suprimido === true ? 'protected' as const : percentageValue(city.pct_del_total),
+ resumen: toSummary(city, raw.fecha_corte),
  })),
 }));
 export const publicCitySchema = z.object({
@@ -50,7 +51,7 @@ export const publicCitySchema = z.object({
  ciudad_id: raw.municipio, ciudad_nombre: raw.municipio,
  total_atendidos: raw.resumen.suprimido === true ? 'protected' as const : metricValue(raw.resumen.atendidos),
  resumen: toSummary(raw.resumen, raw.fecha_corte),
- comunas: raw.por_comuna.map(cell => ({ id: cell.comuna ?? 'unassigned', nombre: cell.comuna === null ? 'Comuna no informada' : cell.comuna === 'fuera_de_comunas' ? 'Fuera de comunas' : 'Comuna ' + cell.comuna, total_atendidos: cell.suprimido === true ? 'protected' as const : metricValue(cell.atendidos) })),
+ comunas: raw.por_comuna.map(cell => ({ id: cell.comuna ?? 'unassigned', nombre: cell.comuna === null ? 'Comuna no informada' : cell.comuna === 'fuera_de_comunas' ? 'Fuera de comunas' : 'Comuna ' + cell.comuna, total_atendidos: cell.suprimido === true ? 'protected' as const : metricValue(cell.atendidos), resumen: toSummary(cell, raw.fecha_corte) })),
  programas: raw.por_programa.flatMap((cell, index) => 'programa_id' in cell ? [{ id: cell.programa_id, nombre: cell.programa, total_atendidos: metricValue(cell.atendidos) }] : [{ id: 'protected-' + index, nombre: 'Dato protegido', total_atendidos: 'protected' as const }]),
  celdas_suprimidas: raw.celdas_suprimidas,
 }));
@@ -71,7 +72,7 @@ export const publicImpactSchema = z.object({
  z.object({ mes: z.string(), suprimido: z.literal(true) }),
  ])),
 }).transform(raw => ({
- resumen: { ...toSummary(raw.resumen), total_bloqueos_validados: raw.entregas_incompatibles_evitadas === null ? 'protected' as const : metricValue(raw.entregas_incompatibles_evitadas),
+ resumen: { ...toSummary(raw.resumen), blocks_below_privacy_threshold: raw.entregas_incompatibles_evitadas === null, total_bloqueos_validados: raw.entregas_incompatibles_evitadas === null ? 'protected' as const : metricValue(raw.entregas_incompatibles_evitadas),
  monto_verificado: metricValue(raw.recursos.verificado),
  porcentaje_verificacion: typeof raw.recursos.verificado === 'number' && typeof raw.recursos.reportado === 'number' && raw.recursos.reportado > 0 ? raw.recursos.verificado / raw.recursos.reportado * 100 : null },
  evolucion: raw.avance_mensual.map(cell => ({ periodo: cell.mes, total_atendidos_mes: cell.suprimido === true ? 'protected' as const : metricValue(cell.atendidos), total_atendidos_acumulados: null })),

@@ -1,10 +1,17 @@
-import { todayInColombia } from '@/lib/format';
 import { z } from 'zod';
+import { todayInColombia } from '@/lib/format';
+export const documentOptions = [
+ { id: 'CC', nombre: 'Cédula de ciudadanía (CC)' },
+ { id: 'PPT', nombre: 'Permiso por Protección Temporal (PPT)' },
+ { id: 'PA', nombre: 'Pasaporte (PA)' },
+];
 export const supportFormSchema = z.object({
- tipo_documento: z.string().min(1, 'Selecciona tu tipo de documento.'),
- numero_documento: z.string().trim().regex(/^\d{6,12}$/, 'Ingresa entre 6 y 12 dígitos, sin puntos ni espacios.'),
- fecha_expedicion: z.string().refine(v => z.iso.date().safeParse(v).success && v >= '1900-01-01' && v <= todayInColombia(), 'Ingresa una fecha válida que no sea futura.'),
- consentimiento: z.boolean().refine(v => v, 'Debes autorizar el uso de tus datos para esta consulta.'),
+ tipo_documento: z.enum(['CC', 'PPT', 'PA'], { error: 'Selecciona tu tipo de identificación.' }),
+ numero_documento: z.string().min(1, 'Ingresa tu número de identificación.'),
+ fecha_expedicion: z.string().refine(value => z.iso.date().safeParse(value).success && value >= '1900-01-01' && value <= todayInColombia(), 'Selecciona una fecha válida que no sea futura.'),
+}).superRefine((value, context) => {
+ const numeric = value.tipo_documento === 'CC';
+ if (!(numeric ? /^\d{6,12}$/ : /^[a-zA-Z0-9]{3,20}$/).test(value.numero_documento))
+ context.addIssue({ code: 'custom', path: ['numero_documento'], message: numeric ? 'Ingresa entre 6 y 12 dígitos, sin puntos ni espacios.' : 'Ingresa entre 3 y 20 letras o números, sin espacios.' });
 });
-export const supportResponseSchema = z.object({ referencia_temporal: z.string().min(1), whatsapp_numero: z.string().regex(/^57\d{10}$/) });
 export type SupportFormValues = z.infer<typeof supportFormSchema>;

@@ -13,7 +13,7 @@ import { pageWidth } from '@/lib/portal/styles';
  <div class:list={[pageWidth, 'flex flex-col gap-8 pt-8 md:gap-10 xl:gap-12 xl:pt-12']}>
  <HomeStatistics client:visible />
  <section id="consulta-ciudadana" aria-labelledby="consultation-title" class="grid scroll-mt-32 gap-6 bg-soft-green px-3 py-6 md:p-6 xl:grid-cols-[0.9fr_1.1fr] xl:gap-16 xl:p-10">
- <div class="space-y-4 xl:space-y-5"><p class="text-sm font-semibold text-mineral">CONSULTA CIUDADANA</p><h2 id="consultation-title" class="text-[28px] leading-[1.45] font-semibold md:text-4xl xl:text-[40px]">Consulta tus ayudas de forma más sencilla.</h2><p class="leading-relaxed text-muted-foreground md:text-lg">Continúa en el WhatsApp oficial para consultar tus ayudas de forma privada.</p><div class="flex items-start gap-3 text-sm leading-relaxed text-petrol"><ShieldCheck className="mt-1 size-5 shrink-0" aria-hidden="true" /><p>Tus datos de identificación no forman parte de las estadísticas públicas. Consulta únicamente canales oficiales.</p></div></div>
+ <div class="space-y-4 xl:space-y-5"><p class="text-secondary-copy font-semibold text-mineral">CONSULTA CIUDADANA</p><h2 id="consultation-title" class="font-semibold text-section">Consulta tus ayudas de forma más sencilla.</h2><p class="leading-relaxed text-muted-foreground md:text-lg">Prepara tus datos para una futura consulta en el canal oficial. El servicio todavía no está habilitado.</p><div class="flex items-start gap-3 text-secondary-copy leading-relaxed text-petrol"><ShieldCheck className="mt-1 size-5 shrink-0" aria-hidden="true" /><p>Tus datos de identificación no forman parte de las estadísticas públicas. Consulta únicamente canales oficiales.</p></div></div>
  <SupportForm client:load />
  </section>
  <HomeTerritory client:visible />

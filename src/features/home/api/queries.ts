@@ -6,7 +6,7 @@ export function useHomeSummary() {
  const territory = usePortalQuery(homeKeys.territory, publicTerritorySchema);
  const impact = usePortalQuery(homeKeys.impact, publicImpactSchema);
  return {
- data: panorama.data && territory.data && impact.data ? { resumen: { ...panorama.data.resumen, total_bloqueos_validados: impact.data.resumen.total_bloqueos_validados }, distribucion: territory.data } : undefined,
+ data: panorama.data && territory.data && impact.data ? { resumen: { ...panorama.data.resumen, blocks_below_privacy_threshold: impact.data.resumen.blocks_below_privacy_threshold, total_bloqueos_validados: impact.data.resumen.total_bloqueos_validados }, distribucion: territory.data } : undefined,
  error: panorama.error ?? territory.error ?? impact.error, isLoading: panorama.isLoading || territory.isLoading || impact.isLoading,
  mutate: () => Promise.all([panorama.mutate(), territory.mutate(), impact.mutate()]),
  };
