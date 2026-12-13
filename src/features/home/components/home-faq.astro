@@ -1,19 +1,10 @@
 ---
 import { frequentlyAskedQuestions } from '@/features/home/faq';
-import { supportPortalUrl } from '@/lib/portal/navigation';
-import { Headset } from 'lucide-react';
-import PortalLink from '@/components/shared/portal-link.astro';
 import { MobileFaq } from '@/features/home/components/mobile-faq';
 ---
 <section aria-labelledby="faq-title" class="grid gap-6 xl:grid-cols-[370px_1fr] xl:gap-14">
  <div><p class="text-secondary-copy font-semibold text-mineral">PREGUNTAS FRECUENTES</p><h2 id="faq-title" class="mt-4 font-semibold text-section">Lo que necesitas saber.</h2><p class="mt-5 hidden text-lg leading-relaxed text-muted-foreground md:block">Resuelve tus dudas sobre las ayudas, la verificación y el uso de la información pública.</p></div>
  <div class="md:hidden"><MobileFaq client:visible /></div>
  <div class="hidden md:block">{frequentlyAskedQuestions.map(([question, answer]) => <article class="border-t py-5 last:border-b"><h3 class="font-semibold text-subtitle">{question}</h3><p class="mt-2 leading-relaxed text-muted-foreground xl:text-[17px]">{answer}</p></article>)}</div>
- <aside aria-labelledby="report-problem-title" class="mx-auto flex w-full max-w-xl flex-col items-center gap-4 rounded-2xl border bg-soft-green px-5 py-8 text-center md:px-10 md:py-10 xl:col-span-2">
- <span aria-hidden="true" class="flex size-16 items-center justify-center rounded-full bg-primary text-primary-foreground ring-8 ring-primary/10"><Headset className="size-7" /></span>
- <h3 id="report-problem-title" class="text-balance font-semibold text-section">Reportar un problema</h3>
- <p class="max-w-[40ch] text-pretty leading-relaxed text-muted-foreground">¿Encontraste un error o tienes problemas con una consulta? Escríbenos en el portal de soporte.</p>
- <PortalLink href={supportPortalUrl} target="_blank" rel="noopener noreferrer" data-astro-prefetch="false" class="mt-2 gap-2"><Headset className="size-5" aria-hidden="true" />Reportar un problema<span class="sr-only"> (abre Soporte en una nueva pestaña)</span></PortalLink>
- </aside>
 </section>
 

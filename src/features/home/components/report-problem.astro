@@ -1,0 +1,15 @@
+---
+import PortalLink from '@/components/shared/portal-link.astro';
+import { Headset } from 'lucide-react';
+import { supportPortalUrl } from '@/lib/portal/navigation';
+import { pageWidth } from '@/lib/portal/styles';
+---
+<!-- -mb-10 compensa el mt-10 del footer global para que la franja quede unida a él. -->
+<section aria-labelledby="report-problem-title" class="mt-12 -mb-10 bg-primary text-primary-foreground xl:mt-16">
+ <div class:list={[pageWidth, 'flex flex-col items-center gap-4 px-5 py-12 text-center md:gap-5 md:py-14 xl:py-16']}>
+ <span aria-hidden="true" class="flex size-14 items-center justify-center rounded-full bg-primary-foreground/15 ring-1 ring-primary-foreground/30 md:size-16"><Headset className="size-7" /></span>
+ <h2 id="report-problem-title" class="text-balance font-semibold text-section">Reportar un problema</h2>
+ <p class="max-w-[46ch] text-pretty leading-relaxed text-primary-foreground/85 md:text-lg">¿Encontraste un error o tienes problemas con una consulta? Escríbenos en el portal de soporte.</p>
+ <PortalLink href={supportPortalUrl} target="_blank" rel="noopener noreferrer" data-astro-prefetch="false" variant="outline" class="mt-1 gap-2 border-transparent bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover:text-primary focus-visible:outline-primary-foreground active:opacity-90"><Headset className="size-5" aria-hidden="true" />Reportar un problema<span class="sr-only"> (abre Soporte en una nueva pestaña)</span></PortalLink>
+ </div>
+</section>
