@@ -8,7 +8,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  adapter: cloudflare(),
+  adapter: cloudflare({ persistState: { path: process.env.LOCALAPPDATA + "/govtech-cf" } }),
   integrations: [react()],
 
   vite: {
