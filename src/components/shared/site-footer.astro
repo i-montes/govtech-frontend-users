@@ -1,13 +1,16 @@
 ---
 import logo from '@/assets/veridia/logo.svg?url';
 import { pageWidth } from '@/lib/portal/styles';
+import { supportPortalUrl } from '@/lib/portal/navigation';
+import { Headset } from 'lucide-react';
 ---
 <footer class="mt-10 border-t bg-sand pb-[env(safe-area-inset-bottom)]">
  <div class:list={[pageWidth, 'flex flex-col gap-8 px-3 py-10 md:px-8 xl:px-12 xl:py-12']}>
- <div class="grid gap-8 md:grid-cols-2 xl:grid-cols-[1.3fr_1fr_1fr] xl:gap-18">
- <div class="space-y-3 md:col-span-2 xl:col-span-1"><a href="/" class="inline-block"><img src={logo} alt="Veridia Ciudadanía, inicio" width="160" height="54" class="h-auto w-[132px] xl:w-40" loading="lazy" /></a><p class="max-w-sm leading-relaxed">Transparencia para una distribución más justa de las ayudas.</p><p class="text-secondary-copy text-muted-foreground">Información pública · datos anonimizados.</p></div>
+ <div class="grid gap-8 md:grid-cols-3 xl:grid-cols-[1.3fr_1fr_1fr_1fr] xl:gap-18">
+ <div class="space-y-3 md:col-span-3 xl:col-span-1"><a href="/" class="inline-block"><img src={logo} alt="Veridia Ciudadanía, inicio" width="160" height="54" class="h-auto w-[132px] xl:w-40" loading="lazy" /></a><p class="max-w-sm leading-relaxed">Transparencia para una distribución más justa de las ayudas.</p><p class="text-secondary-copy text-muted-foreground">Información pública · datos anonimizados.</p></div>
  <nav aria-label="Explorar" class="flex flex-col items-start"><h2 class="mb-2 font-semibold text-label">Explorar</h2><a class="flex min-h-12 items-center hover:underline" href="/">Inicio</a><a class="flex min-h-12 items-center hover:underline" href="/ayudas">Consultar ayudas</a><a class="flex min-h-12 items-center hover:underline" href="/alertas">Alertas públicas</a></nav>
  <nav aria-label="Datos y metodología"><h2 class="mb-2 font-semibold text-label">Datos y metodología</h2><a class="flex min-h-12 items-center hover:underline" href="/impacto">Indicadores de impacto</a></nav>
+ <nav aria-label="Ayuda"><h2 class="mb-2 font-semibold text-label">Ayuda</h2><a class="flex min-h-12 items-center gap-2 hover:underline" href={supportPortalUrl} target="_blank" rel="noopener noreferrer" data-astro-prefetch="false"><Headset className="size-4 shrink-0" aria-hidden="true" />Reportar un problema<span class="sr-only"> (abre Soporte en una nueva pestaña)</span></a></nav>
  </div>
  <p class="mt-auto border-t pt-5 text-secondary-copy text-muted-foreground">VERIDIA · Proyecto GovTech</p>
  </div>
