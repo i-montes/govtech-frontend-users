@@ -64,6 +64,9 @@
 @theme inline {
  --color-obs-document: var(--obs-document); --color-obs-amber: var(--obs-amber); --color-obs-turquoise: var(--obs-turquoise);
  --color-obs-muted: var(--obs-muted); --color-obs-teal-surface: var(--obs-teal-surface);
+ --color-map-blue-1: var(--map-blue-1); --color-map-blue-2: var(--map-blue-2); --color-map-blue-3: var(--map-blue-3); --color-map-blue-4: var(--map-blue-4); --color-map-blue-5: var(--map-blue-5);
+ --color-map-teal-1: var(--map-teal-1); --color-map-teal-2: var(--map-teal-2); --color-map-teal-3: var(--map-teal-3); --color-map-teal-4: var(--map-teal-4); --color-map-teal-5: var(--map-teal-5);
+ --color-map-missing: var(--map-missing);
 }
 .observatory-theme {
  --background: #FFFFFF; --card: #FFFFFF; --warm-white: #FFFFFF;
@@ -75,4 +78,8 @@
  --obs-muted: #A1AEC1; --obs-teal-surface: #EAF6F6;
  --yellow-text: #805B13; --yellow-surface: #FFF4DC;
  --map-green-1: #E3F0E6; --map-green-2: #B9D6C1; --map-green-3: #83B592; --map-green-4: #4B8F66; --map-green-5: #256D4B;
+ /* Escalas del mapa territorial: azul = recursos, turquesa = personas (violeta reservado para negocios cuando el backend lo publique). */
+ --map-blue-1: #E6EEFC; --map-blue-2: #B3C9F4; --map-blue-3: #7A9FE6; --map-blue-4: #3D6DD3; --map-blue-5: #174CBF;
+ --map-teal-1: #E2F4F4; --map-teal-2: #A6DEDC; --map-teal-3: #5DBDBA; --map-teal-4: #22999A; --map-teal-5: #087E81;
+ --map-missing: #EEF0F3;
 }

@@ -4,13 +4,18 @@ import type { z } from 'zod';
 import { Maximize, Minimize, RotateCcw } from 'lucide-react';
 import { PortalButton } from '@/components/shared/portal-button';
 import { PortalSelect } from '@/components/shared/portal-select';
-import { Checkbox } from '@/components/ui/checkbox';
-import { FieldLabel } from '@/components/ui/field';
 import { cn } from '@/lib/utils';
 import type { publicPanoramaSchema, publicCitySchema } from '@/lib/portal/public-schemas';
-import { formatMapMetric, mapIndicators, numericMetric, type MapIndicator } from '@/lib/geography/indicators';
+import { formatMapMetric, numericMetric, type MapIndicator } from '@/lib/geography/indicators';
 import { communeGeometrySources } from '@/lib/geography/queries';
 import { TerritoryLayer, type MapRuntime, type MapPalette, type TerritoryRow } from './territory-layer';
+// Negocios queda fuera hasta que el backend publique ese dato por territorio; su escala sería violeta.
+const mapMetrics = [
+ { id:'resources', label:'Recursos', title:'Recursos confirmados', unit:'COP', indicator:'monto_confirmado', scale:'blue', swatches:['bg-map-blue-1','bg-map-blue-2','bg-map-blue-3','bg-map-blue-4','bg-map-blue-5'] },
+ { id:'people', label:'Personas', title:'Personas atendidas', unit:'personas', indicator:'total_atendidos', scale:'teal', swatches:['bg-map-teal-1','bg-map-teal-2','bg-map-teal-3','bg-map-teal-4','bg-map-teal-5'] },
+] as const satisfies readonly { id:string; label:string; title:string; unit:string; indicator:MapIndicator; scale:string; swatches:readonly string[] }[];
+type MapMetric = typeof mapMetrics[number];
+type BasePalette = Omit<MapPalette,'scale'> & { scales: Record<MapMetric['scale'], string[]> };
 type Props = {
  distribution: z.infer<typeof publicPanoramaSchema>['distribucion'];
  detail: z.infer<typeof publicCitySchema>;
@@ -20,10 +25,11 @@ type Props = {
 export function HybridMap({ distribution, detail, cities, city, onCity, period, onPeriod, periods }: Props) {
  const container = useRef<HTMLDivElement>(null); const wrapper = useRef<HTMLElement>(null);
  const [runtime, setRuntime] = useState<MapRuntime | null>(null);
- const [palette, setPalette] = useState<MapPalette | null>(null);
- const [indicator, setIndicator] = useState<MapIndicator>('porcentaje_cobertura');
- const [bubbleIndicator, setBubbleIndicator] = useState<MapIndicator>('total_atendidos');
- const [polygons, setPolygons] = useState(true); const [bubbles, setBubbles] = useState(true);
+ const [basePalette, setBasePalette] = useState<BasePalette | null>(null);
+ const [metricId, setMetricId] = useState<MapMetric['id']>('resources');
+ const metric = mapMetrics.find(item => item.id === metricId) ?? mapMetrics[0];
+ const indicator = metric.indicator;
+ const palette = useMemo<MapPalette | null>(() => basePalette ? { border:basePalette.border, protected:basePalette.protected, missing:basePalette.missing, paper:basePalette.paper, scale:basePalette.scales[metric.scale] } : null, [basePalette, metric.scale]);
  const [zoom, setZoom] = useState(0); const [expanded, setExpanded] = useState(false);
  const [commune, setCommune] = useState(''); const [missing, setMissing] = useState<string[]>([]);
  const [revision, setRevision] = useState(0);
@@ -39,8 +45,7 @@ export function HybridMap({ distribution, detail, cities, city, onCity, period, 
  const showCommunes = zoom >= 11 && hasCommunes && hasCommunalData;
  const activeRows = showCommunes ? communeRows : rows;
  const available = activeRows.some(row => numericMetric(row.summary,indicator) !== null);
- const maximum = indicator === 'porcentaje_cobertura' ? 100 : Math.max(0,...activeRows.map(row => numericMetric(row.summary,indicator) ?? 0));
- const bubbleMaximum = Math.max(0,...activeRows.map(row => numericMetric(row.summary,bubbleIndicator) ?? 0));
+ const maximum = Math.max(0,...activeRows.map(row => numericMetric(row.summary,indicator) ?? 0));
  useEffect(() => {
  setRuntime(null); bounds.current.clear(); previousCity.current=null;
  let cancelled=false; let teardown: (() => void) | undefined;
@@ -49,12 +54,13 @@ export function HybridMap({ distribution, detail, cities, city, onCity, period, 
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const map=L.map(container.current,{zoomControl:false,scrollWheelZoom:false,touchZoom:true,zoomAnimation:!reduced,fadeAnimation:!reduced,attributionControl:true});
  map.fitWorld({animate:false});
- map.createPane('municipalities');map.createPane('communes');map.createPane('bubbles');
+ map.createPane('municipalities');map.createPane('communes');
  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
  L.control.zoom({zoomInTitle:'Acercar',zoomOutTitle:'Alejar'}).addTo(map);
  const css=getComputedStyle(container.current);
  const token=(name:string)=>css.getPropertyValue(name).trim();
- setPalette({greens:[1,2,3,4,5].map(i=>token('--map-green-'+i)),border:token('--petrol'),bubble:token('--gold'),protected:token('--yellow-surface'),missing:token('--sand'),paper:token('--warm-white')});
+ const scale=(name:string)=>[1,2,3,4,5].map(i=>token('--map-'+name+'-'+i));
+ setBasePalette({scales:{blue:scale('blue'),teal:scale('teal')},border:token('--petrol'),protected:token('--yellow-surface'),missing:token('--map-missing'),paper:token('--warm-white')});
  const onZoom=()=>setZoom(map.getZoom());map.on('zoomend',onZoom);
  const observer=new ResizeObserver(()=>map.invalidateSize({pan:false}));observer.observe(container.current);
  setRuntime({L,map});setZoom(map.getZoom());
@@ -85,20 +91,20 @@ export function HybridMap({ distribution, detail, cities, city, onCity, period, 
  setExpanded(true);try{await wrapper.current?.requestFullscreen?.();}catch{/* La composición fija mantiene la vista ampliada si el navegador no admite Fullscreen. */}
  }
  function choose(id:string,communal:boolean){if(communal)setCommune(id);else onCity(id);}
- const bubbleSamples=[...new Set([1/16,1/4,1].map(fraction=>mapIndicators.find(item=>item.id===bubbleIndicator)?.kind==='count'?Math.max(1,Math.round(bubbleMaximum*fraction)):bubbleMaximum*fraction))];
- const options=mapIndicators.map(item=>({id:item.id,nombre:item.label}));
- const shared=runtime&&palette?{runtime,palette,indicator,bubbleIndicator,maximum,bubbleMaximum,polygons,bubbles,onBounds,onUnavailable,onSelect:choose}:null;
+ const shared=runtime&&palette?{runtime,palette,indicator,maximum,onBounds,onUnavailable,onSelect:choose}:null;
+ const ranges=maximum===0?[0]:[0,1,2,3,4];
+ const rangeBound=(step:number)=>metric.unit==='personas'?Math.round(maximum*step/5):maximum*step/5;
  return <section ref={wrapper} aria-label="Mapa geográfico de las ayudas" className={cn('min-w-0 space-y-4 rounded-xl border bg-warm-white p-3 md:p-4',expanded&&'fixed inset-0 z-[1000] flex h-dvh flex-col overflow-y-auto rounded-none bg-warm-white')}>
- <div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold text-petrol text-subtitle">Distribución territorial</h3><div className="flex gap-2"><PortalButton variant="outline" aria-label="Restablecer vista del mapa" onClick={resetView}><RotateCcw aria-hidden="true" className="size-4" /></PortalButton><PortalButton variant="outline" aria-label={expanded?'Salir de pantalla completa':'Ampliar mapa a pantalla completa'} aria-pressed={expanded} onClick={()=>void fullscreen()}>{expanded?<Minimize aria-hidden="true" className="size-4" />:<Maximize aria-hidden="true" className="size-4" />}</PortalButton></div></div>
+ <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"><h3 className="font-semibold text-petrol text-subtitle">Distribución territorial</h3>
+ <fieldset className="min-w-0 sm:w-72"><legend className="sr-only">Indicador que colorea el mapa</legend><div className="grid grid-cols-2 gap-1 rounded-lg border bg-muted p-1">{mapMetrics.map(item=><label key={item.id} className="relative flex min-h-11 cursor-pointer select-none items-center justify-center gap-2 rounded-md px-3 text-label font-medium text-muted-foreground transition-[background-color,color,box-shadow,transform] duration-150 ease-out [-webkit-tap-highlight-color:transparent] hover:text-foreground active:scale-[0.97] has-checked:bg-card has-checked:text-foreground has-checked:shadow-sm has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring motion-reduce:transition-none motion-reduce:active:scale-100"><input type="radio" name="map-metric" value={item.id} checked={metricId===item.id} onChange={()=>setMetricId(item.id)} className="sr-only" /><span aria-hidden="true" className={cn('size-2.5 shrink-0 rounded-full',item.swatches[4])} />{item.label}</label>)}</div></fieldset></div>
  {expanded&&<PortalSelect allowEmpty={false} id="fullscreen-period" label="Periodo del mapa" value={period} onChange={onPeriod} options={periods} />}
- <div className="grid min-w-0 gap-3 md:grid-cols-2"><PortalSelect allowEmpty={false} id="choropleth-indicator" label="Color de los territorios" value={indicator} onChange={value=>{if(mapIndicators.some(item=>item.id===value))setIndicator(value as MapIndicator);}} options={options} /><PortalSelect allowEmpty={false} id="bubble-indicator" label="Tamaño de las burbujas" value={bubbleIndicator} onChange={value=>{if(mapIndicators.some(item=>item.id===value))setBubbleIndicator(value as MapIndicator);}} options={options} /></div>
- <div className="flex flex-wrap gap-4"><span className="flex min-h-11 items-center gap-2"><Checkbox id="map-polygons" checked={polygons} onCheckedChange={value=>setPolygons(value===true)} /><FieldLabel htmlFor="map-polygons">Coropletas</FieldLabel></span><span className="flex min-h-11 items-center gap-2"><Checkbox id="map-bubbles" checked={bubbles} onCheckedChange={value=>setBubbles(value===true)} /><FieldLabel htmlFor="map-bubbles">Burbujas</FieldLabel></span></div>
  <div className={cn('[&_.leaflet-interactive:focus-visible]:outline-2 [&_.leaflet-interactive:focus-visible]:outline-ring relative isolate z-0 h-[360px] overflow-hidden min-h-[320px] w-full rounded-lg bg-sand font-sans md:h-[420px] [&_.leaflet-control-zoom_a]:size-11 [&_.leaflet-control-zoom_a]:leading-[44px] [&_.leaflet-control-attribution]:text-note [&_.leaflet-popup-content]:m-3 [&_.leaflet-popup-content]:max-h-64 [&_.leaflet-popup-content]:overflow-y-auto [&_.leaflet-popup-content]:font-sans',expanded&&'min-h-[260px] flex-1')}><div ref={container} tabIndex={0} role="region" aria-label="Mapa navegable: usa flechas para desplazarte y más o menos para el zoom" className="h-full w-full font-sans" /></div>
+ <div className="grid gap-2 sm:flex sm:flex-wrap sm:justify-end"><PortalButton variant="outline" className="gap-2" onClick={resetView} disabled={!runtime}><RotateCcw aria-hidden="true" className="size-4" />Restablecer mapa</PortalButton><PortalButton variant="outline" className="gap-2" aria-pressed={expanded} onClick={()=>void fullscreen()}>{expanded?<><Minimize aria-hidden="true" className="size-4" />Salir de pantalla completa</>:<><Maximize aria-hidden="true" className="size-4" />Ampliar mapa</>}</PortalButton></div>
  {!runtime&&<p role="status" className="text-secondary-copy">Cargando mapa interactivo…</p>}
- <div className="grid gap-3 md:grid-cols-2"><section aria-label="Leyenda de colores" className="space-y-2"><p className="text-label font-semibold">{mapIndicators.find(item=>item.id===indicator)?.label}</p>{!available && indicator!=='porcentaje_cobertura'?<p className="text-note">Sin valores publicables para este indicador.</p>:<ul className="space-y-1 text-note">{(maximum===0?[0]:[0,1,2,3,4]).map((index)=><li key={index} className="flex items-center gap-2"><span aria-hidden="true" className={cn('h-3 w-5 rounded-sm', ['bg-map-green-1','bg-map-green-2','bg-map-green-3','bg-map-green-4','bg-map-green-5'][index])} />{maximum===0?'0':formatMapMetric(maximum*index/5,indicator)+' – '+formatMapMetric(maximum*(index+1)/5,indicator)}</li>)}</ul>}<p className="text-note">Cero: tono claro. Información reservada: borde discontinuo y tono de aviso. Sin información: arena y borde punteado.</p></section><section aria-label="Leyenda de tamaños" className="space-y-2"><p className="text-label font-semibold">{mapIndicators.find(item=>item.id===bubbleIndicator)?.label}</p>{bubbleMaximum>0?<div className="grid grid-cols-3 gap-2">{bubbleSamples.map(sample=><div key={sample} className="flex min-w-0 flex-col items-center gap-2 text-center"><svg viewBox="0 0 64 64" role="img" aria-label={'Tamaño para '+formatMapMetric(sample,bubbleIndicator)} className="size-14 text-gold"><circle cx="32" cy="32" r={30*Math.sqrt(sample/bubbleMaximum)} fill="currentColor" fillOpacity=".5" className="stroke-petrol" /></svg><span className="text-note wrap-anywhere">{formatMapMetric(sample,bubbleIndicator)}</span></div>)}</div>:<p className="text-note">No hay magnitudes positivas publicables.</p>}<p className="text-note">El cero no tiene burbuja. Los valores protegidos o ausentes no reciben un tamaño.</p></section></div>
+ <section aria-label={'Leyenda: '+metric.title} aria-live="polite" className="space-y-3"><p className="text-label font-semibold">{metric.title} <span className="font-normal text-muted-foreground">· {metric.unit}</span></p>{!available?<p className="text-note">Sin valores publicables para este indicador en el nivel visible.</p>:<ul className="grid gap-x-4 gap-y-1.5 text-note tabular-nums sm:grid-cols-2 xl:grid-cols-3">{ranges.map(index=><li key={index} className="flex min-w-0 items-center gap-2"><span aria-hidden="true" className={cn('h-3 w-5 shrink-0 rounded-sm',metric.swatches[maximum===0?0:index])} /><span className="wrap-anywhere">{maximum===0?formatMapMetric(0,indicator):formatMapMetric(rangeBound(index),indicator)+' – '+formatMapMetric(rangeBound(index+1),indicator)}</span></li>)}</ul>}<ul className="flex flex-wrap gap-x-4 gap-y-1.5 text-note"><li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-5 shrink-0 rounded-sm border border-dashed border-warning-foreground bg-warning-surface" />Dato protegido</li><li className="flex items-center gap-2"><span aria-hidden="true" className="h-3 w-5 shrink-0 rounded-sm border border-dotted border-muted-foreground bg-map-missing" />Sin información</li></ul><p className="text-note text-muted-foreground">Cero: tono más claro. Un dato protegido o ausente no se representa como cero.</p></section>
  <p aria-live="polite" className="text-secondary-copy text-muted-foreground">{showCommunes?'Nivel comunal de '+selected?.name+'. Selecciona un polígono para ver sus indicadores.':hasCommunes?hasCommunalData?'Acerca el mapa para explorar las comunas verificadas de '+selected?.name+'.':'No hay cifras asignadas a comunas en este corte; se mantiene el nivel municipal.':'Nivel municipal. Las comunas de esta ciudad requieren geometrías verificadas.'}{commune&&' Selección: '+(communeRows.find(row=>row.id===commune)?.name??commune)+'.'}</p>
  <p className="text-note text-muted-foreground">Límites: <a className="underline" href="https://github.com/caticoa3/colombia_mapa" target="_blank" rel="noreferrer">DANE MGN 2018 (copia pública)</a>; comunas: <a className="underline" href="https://datos.cali.gov.co/es/dataset/servicio-wms-comunas-de-cali" target="_blank" rel="noreferrer">IDESC Cali</a>. Cartografía simplificada, sin ubicaciones individuales. Ubicación según DIVIPOLA y departamento informados.</p>
  {missing.length>0&&<p role="status" className="text-secondary-copy">Sin geometría verificada: {missing.join(', ')}. Los indicadores siguen disponibles en el resumen textual.</p>}
- {shared&&<div>{rows.map(row=><TerritoryLayer key={row.divipola} {...shared} row={row} selected={row.id===city} polygons={polygons&&!showCommunes} bubbles={bubbles&&!showCommunes} />)}{showCommunes&&selected&&<TerritoryLayer key={'communes-'+selected.divipola} {...shared} row={selected} communal communalRows={communeRows} selection={commune} selected />}</div>}
+ {shared&&<div>{rows.map(row=><TerritoryLayer key={row.divipola} {...shared} row={row} selected={row.id===city} polygons={!showCommunes} />)}{showCommunes&&selected&&<TerritoryLayer key={'communes-'+selected.divipola} {...shared} row={selected} communal communalRows={communeRows} selection={commune} selected polygons />}</div>}
  </section>;
 }

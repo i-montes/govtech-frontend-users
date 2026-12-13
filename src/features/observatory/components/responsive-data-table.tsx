@@ -25,6 +25,13 @@ function RowDetailToggle({ id, label, expanded, onToggle }: { id: string; label:
  </PortalButton></div>;
 }
 
+function RowDetailAction({ id, label, expanded, onToggle }: { id: string; label: string; expanded: boolean; onToggle: () => void }) {
+ const Icon = expanded ? ChevronUp : ChevronDown;
+ return <PortalButton id={id + '-trigger'} type="button" variant="outline" size="sm" aria-expanded={expanded} aria-controls={id} aria-label={(expanded ? 'Ocultar detalle de ' : 'Ver detalle de ') + label} onClick={onToggle} className="min-h-8 gap-1 px-2 text-note">
+  <Icon className="size-3.5" aria-hidden="true" />{expanded ? 'Ocultar' : 'Ver detalle'}
+ </PortalButton>;
+}
+
 function RowDetailPanel({ id, label, children }: { id: string; label: string; children: ReactNode }) {
  return <section id={id} role="region" aria-labelledby={id + '-trigger'} className="min-w-0 space-y-4 border-t bg-muted/60 p-4 text-left text-label md:p-5">
   <div className="space-y-1"><h3 className="font-semibold text-foreground">Detalle del registro</h3><p className="wrap-anywhere text-muted-foreground">{label}</p></div>
@@ -52,17 +59,16 @@ export function ResponsiveDataTable<T>({ title, description, columns, rows, rowK
   <div className="flex flex-col gap-2 lg:flex-row lg:items-start lg:gap-6"><h2 id={id} className="text-subtitle font-semibold">{title}</h2><p className="max-w-prose text-secondary-copy text-muted-foreground">{description}</p></div>
   <div className="hidden min-w-0 md:block"><table className="w-full table-fixed text-left text-note">
    <caption className="sr-only">{title}. {description}</caption>
-   <thead><tr className="hidden lg:table-row">{columns.map(column => <td key={column.key} className="p-2 text-center align-top text-muted-foreground">{column.description}<ArrowDown className="mx-auto mt-2 size-3 text-primary" aria-hidden="true" /></td>)}</tr><tr className="bg-accent text-primary">{columns.map(column => <th key={column.key} scope="col" className={cn('px-2 py-3 font-semibold wrap-anywhere lg:px-3', column.width)}>{column.label}</th>)}</tr></thead>
+   <thead><tr className="hidden lg:table-row">{columns.map(column => <td key={column.key} className="p-2 text-center align-top text-muted-foreground">{column.description}<ArrowDown className="mx-auto mt-2 size-3 text-primary" aria-hidden="true" /></td>)}{rowDetails && <td />}</tr><tr className="bg-accent text-primary">{columns.map(column => <th key={column.key} scope="col" className={cn('px-2 py-3 font-semibold wrap-anywhere lg:px-3', column.width)}>{column.label}</th>)}{rowDetails && <th scope="col" className="w-32 px-2 py-3 text-right font-semibold lg:px-3">Acciones</th>}</tr></thead>
    <tbody>{visible.map((row, index) => {
     const key = rowKey(row);
     const detailId = id + '-table-detail-' + index;
     const expanded = expandedKey === key;
     return <Fragment key={key}>
-     <tr className={index % 2 ? 'bg-muted/60' : 'bg-card'}>{columns.map((column, columnIndex) => <td key={column.key} className={cn('px-2 py-3 align-top wrap-anywhere lg:px-3', columnIndex > 0 && 'tabular-nums')}>
-      {column.render(row)}
-      {columnIndex === 0 && rowDetails && <RowDetailToggle id={detailId} label={rowDetails.label(row)} expanded={expanded} onToggle={() => toggle(key)} />}
-     </td>)}</tr>
-     {rowDetails && expanded && <tr><td colSpan={columns.length} className="p-0"><RowDetailPanel id={detailId} label={rowDetails.label(row)}>{rowDetails.render(row)}</RowDetailPanel></td></tr>}
+     <tr className={expanded ? 'bg-accent/40' : index % 2 ? 'bg-muted/60' : 'bg-card'}>{columns.map((column, columnIndex) => <td key={column.key} className={cn('px-2 py-2 align-top wrap-anywhere lg:px-3', columnIndex > 0 && 'tabular-nums')}>{column.render(row)}</td>)}
+      {rowDetails && <td className="px-2 py-2 text-right align-top lg:px-3"><RowDetailAction id={detailId} label={rowDetails.label(row)} expanded={expanded} onToggle={() => toggle(key)} /></td>}
+     </tr>
+     {rowDetails && expanded && <tr><td colSpan={columns.length + 1} className="p-0"><RowDetailPanel id={detailId} label={rowDetails.label(row)}>{rowDetails.render(row)}</RowDetailPanel></td></tr>}
     </Fragment>;
    })}</tbody>
   </table></div>

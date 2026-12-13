@@ -13,6 +13,12 @@ export function formatMapMetric(value: MetricValue, indicator: MapIndicator) {
  const kind = mapIndicators.find(item => item.id === indicator)?.kind;
  return kind === 'percent' ? formatPercent(value) : kind === 'money' ? formatMoney(value) : formatNumber(value);
 }
+export function formatMapMetricWithUnit(value: MetricValue, indicator: MapIndicator) {
+ const kind = mapIndicators.find(item => item.id === indicator)?.kind;
+ const text = formatMapMetric(value, indicator);
+ if (typeof value !== 'number') return text;
+ return kind === 'money' ? text + ' COP' : kind === 'count' ? text + (value === 1 ? ' persona' : ' personas') : text;
+}
 export function numericMetric(summary: Summary, indicator: MapIndicator) {
  const value = summary[indicator]; return typeof value === 'number' ? value : null;
 }
