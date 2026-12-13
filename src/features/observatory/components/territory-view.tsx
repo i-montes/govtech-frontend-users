@@ -29,8 +29,11 @@ export function TerritoryView(){
  </>}</QueryStatus></div>;
 }
 function TerritorialMap({city,onCity}:{city:string;onCity:(value:string)=>void}){
- const [period,setPeriod]=useState('');const catalogs=useMapCatalogs();const query=useMunicipalOverview(period,city,Boolean(period));const previous=useRef(query.data);if(query.data)previous.current=query.data;
+ const [period,setPeriod]=useState('');const catalogs=useMapCatalogs();
+ const hasMapData=catalogs.cities.data?.some(entry=>entry.id===city)??false;const withoutMapData=Boolean(catalogs.cities.data)&&!hasMapData;
+ const query=useMunicipalOverview(period,city,Boolean(period)&&hasMapData);const previous=useRef(query.data);if(query.data)previous.current=query.data;
  useEffect(()=>{const periods=catalogs.periods.data;if(periods?.length&&!periods.some(p=>p.id===period))setPeriod([...periods].sort((a,b)=>a.id.localeCompare(b.id)).at(-1)!.id);},[catalogs.periods.data,period]);
+ if(withoutMapData)return <section className="space-y-3 rounded-2xl border p-4 md:p-6"><h2 className="text-subtitle font-semibold">Explora la distribución territorial</h2><p role="status" className="rounded-lg bg-muted p-4 text-secondary-copy">El mapa aún no tiene datos territoriales publicados para {city}.</p></section>;
  const data=previous.current;
  const distribution=data?.distribucion.map(r=>({...r,resumen:query.data?r.resumen:unavailable}));
  const detail=data?{...data.ciudad,resumen:query.data?data.ciudad.resumen:unavailable,comunas:data.ciudad.comunas.map(r=>({...r,resumen:query.data?r.resumen:unavailable}))}:undefined;

@@ -34,10 +34,11 @@ export function HybridMap({ distribution, detail, cities, city, onCity, period, 
  const [commune, setCommune] = useState(''); const [missing, setMissing] = useState<string[]>([]);
  const [revision, setRevision] = useState(0);
  const bounds = useRef(new Map<string, LatLngBounds>()); const previousCity = useRef<string | null>(null);
- const rows = useMemo<TerritoryRow[]>(() => distribution.flatMap(item => {
+ // Solo se dibuja la ciudad elegida en el selector de Transparencia.
+ const rows = useMemo<TerritoryRow[]>(() => distribution.filter(item => item.ciudad_id === city).flatMap(item => {
  const catalog = cities.find(entry => entry.id === item.ciudad_id);
  return catalog?.divipola ? [{ id:item.ciudad_id, name:item.ciudad_nombre, divipola:catalog.divipola, department:catalog.departamento ?? 'Departamento no informado', summary:item.resumen }] : [];
- }), [distribution,cities]);
+ }), [distribution,cities,city]);
  const selected = rows.find(row => row.id === city);
  const communeRows = useMemo<TerritoryRow[]>(() => selected && detail.ciudad_id === city ? detail.comunas.map(item => ({ id:item.id, name:item.nombre, divipola:selected.divipola, department:selected.department, summary:item.resumen })) : [], [selected,detail,city]);
  const hasCommunes = Boolean(selected && communeGeometrySources[selected.divipola]);
@@ -71,15 +72,18 @@ export function HybridMap({ distribution, detail, cities, city, onCity, period, 
  const onBounds=useCallback((id:string,value:LatLngBounds|null)=>{if(value)bounds.current.set(id,value);else bounds.current.delete(id);setRevision(value=>value+1);},[]);
  const onUnavailable=useCallback((id:string,absent:boolean)=>setMissing(previous=>absent ? previous.includes(id)?previous:[...previous,id] : previous.filter(item=>item!==id)),[]);
  const resetView=useCallback(()=>{
- if(!runtime || !bounds.current.size)return;
- const all=runtime.L.latLngBounds([]);for(const bound of bounds.current.values())all.extend(bound);
- runtime.map.fitBounds(all,{padding:[24,24],maxZoom:9,animate:false});
- },[runtime]);
+ const bound=bounds.current.get(city);
+ if(runtime&&bound)runtime.map.fitBounds(bound,{padding:[24,24],maxZoom:12,animate:false});
+ },[runtime,city]);
  useEffect(()=>{
- if(!runtime || !bounds.current.size)return;
- if(previousCity.current===null){resetView();if(bounds.current.size+missing.length>=rows.length)previousCity.current=city;return;}
- if(previousCity.current!==city){const bound=bounds.current.get(city);if(bound)runtime.map.flyToBounds(bound,{padding:[28,28],maxZoom:12,duration:.4,animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches});previousCity.current=city;setCommune('');}
- },[runtime,city,revision,resetView,rows.length,missing.length]);
+ // Espera a que exista la geometría de la ciudad antes de encuadrarla.
+ if(!runtime || previousCity.current===city)return;
+ const bound=bounds.current.get(city);
+ if(!bound)return;
+ if(previousCity.current===null)resetView();
+ else runtime.map.flyToBounds(bound,{padding:[24,24],maxZoom:12,duration:.4,animate:!window.matchMedia('(prefers-reduced-motion: reduce)').matches});
+ previousCity.current=city;setCommune('');
+ },[runtime,city,revision,resetView]);
  useEffect(()=>{
  const keyboard=(event:KeyboardEvent)=>{if(event.key==='Escape')setExpanded(false);};
  const fullscreen=()=>setExpanded(document.fullscreenElement===wrapper.current);

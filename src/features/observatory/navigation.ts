@@ -10,4 +10,8 @@ export const observatoryNavigation = [
  {id:'control',label:'Control',slug:'/control',icon:ShieldCheck},
 ] as const;
 export type ObservatorySection = typeof observatoryNavigation[number]['id'];
+// Ciudades con información revisada para Transparencia; el backend lista además municipios con contratos sueltos.
+export const observatoryCities = ['Cali','Manizales','Pereira'] as const;
+export const defaultObservatoryCity = observatoryCities[0];
+export function isObservatoryCity(value:string|null):value is typeof observatoryCities[number]{return observatoryCities.some(city=>city===value);}
 export function observatoryHref(slug:string,city:string){return '/observatorio'+slug+'?'+new URLSearchParams({ciudad:city}).toString();}

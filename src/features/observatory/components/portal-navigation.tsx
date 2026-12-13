@@ -7,7 +7,7 @@ import { PortalSelect } from '@/components/shared/portal-select';
 import { QueryStatus } from '@/components/shared/query-status';
 import { cn } from '@/lib/utils';
 import logo from '@/assets/veridia/transparency-logo.svg?url';
-import { observatoryNavigation,observatoryHref,type ObservatorySection } from '../navigation';
+import { observatoryNavigation,observatoryHref,observatoryCities,type ObservatorySection } from '../navigation';
 import { useTerritory,useTerritories,useOverview } from '../api/queries';
 import { formatDate } from '@/lib/format';
 import { isDemo } from '@/lib/portal/query';
@@ -20,7 +20,7 @@ export function ObservatoryNavigation({section,mobile=false}:{section:Observator
 }
 export function TerritorySelector(){
  const {city,setCity}=useTerritory();const query=useTerritories();
- return <QueryStatus {...query} onRetry={()=>void query.mutate()} loading={<p className="text-label text-muted-foreground">Cargando territorios…</p>}>{data=><PortalSelect allowEmpty={false} id="observatory-city" label="Territorio" value={city} onChange={setCity} options={data.departamentos.flatMap(d=>d.municipios.map(m=>({id:m.municipio,nombre:m.municipio+' · '+d.departamento}))).filter((item,index,all)=>all.findIndex(other=>other.id===item.id)===index)} />}</QueryStatus>;
+ return <QueryStatus {...query} onRetry={()=>void query.mutate()} loading={<p className="text-label text-muted-foreground">Cargando territorios…</p>}>{data=><PortalSelect allowEmpty={false} id="observatory-city" label="Territorio" value={city} onChange={setCity} options={observatoryCities.map(name=>{const department=data.departamentos.find(d=>d.municipios.some(m=>m.municipio===name))?.departamento;return {id:name,nombre:department?name+' · '+department:name};})} />}</QueryStatus>;
 }
 export function DataSourceNotice(){return <p className="text-note text-muted-foreground">{isDemo?'Datos de demostración. El detalle omite registros identificables; los totales pertenecen al inventario.':'Datos agregados. El detalle omite registros identificables; los totales pertenecen al inventario.'}</p>;}
 export function CutDate(){const query=useOverview();return <p className="rounded-md bg-muted px-3 py-3 text-note">Corte · {query.data?formatDate(query.data.fecha_corte):'Consultando…'}</p>;}
